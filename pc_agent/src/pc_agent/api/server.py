@@ -13,14 +13,24 @@ Ràng buộc bảo mật (A-8-6):
   - `/api/health` là **công khai** — chỉ báo "còn sống hay không", không chứa
     dữ liệu nhạy cảm. Cần cho monitor (systemd watchdog, Uptime Kuma) không
     phải giữ token;
-  - mọi endpoint `POST` (thay đổi trạng thái) **luôn** yêu cầu token, kể cả
-    khi bind loopback.
+  - mọi endpoint `POST` (thay đổi trạng thái) yêu cầu token **nếu token đã
+    được cấu hình** — kể cả khi bind loopback; nếu chưa có token thì POST chỉ
+    được phép khi bind loopback.
+
+Ghi chú (sửa 2026-11-26):
+    Trước đây `_authorized()` kiểm tra `api_token` TRƯỚC, nên chỉ cần
+    `config.api_token` khác rỗng là mọi endpoint bắt buộc token — kể cả khi
+    API đã hạ về loopback. Hậu quả: cài lại service bằng `-ApiHost
+    127.0.0.1` sau khi từng chạy `-ApiHost 0.0.0.0` vẫn trả 401 vì token
+    cũ còn nằm trong `config.json`. Nay đã kiểm tra vùng tin cậy (loopback)
+    TRƯỚC, đúng với chính sách A-8-6.
 """
 
 from __future__ import annotations
 
 import json
 import logging
+import socket
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -37,6 +47,32 @@ WEB_DIR = Path(__file__).resolve().parent.parent / "web"
 
 # Endpoint không cần xác thực.
 PUBLIC_ENDPOINTS = frozenset({"/api/health"})
+
+
+class DualStackServer(ThreadingHTTPServer):
+    """HTTP server dual-stack (IPv4 + IPv6) trên cùng một socket (RFC 3493).
+
+    Vì sao cần:
+        - `ThreadingHTTPServer` mặc định dùng `AF_INET` -> khi bind `0.0.0.0`
+          thì **chỉ** nghe IPv4. Trên Windows, `localhost` được phân giải ra
+          `::1` TRƯỚC, nên `http://localhost:PORT/` không chạm tới server
+          (thường bị một tiến trình khác chiếm `::1`).
+        - `address_family` phải đặt ở **cấp class** (subclass), không gán
+          trên instance sau khi socket đã được tạo trong `TCPServer.__init__`.
+        - `IPV6_V6ONLY` phải bật/tắt **trước** `bind()`; Winsock từ chối đổi
+          cờ này sau khi socket đã gắn địa chỉ (WSAEINVAL 10022).
+    """
+
+    address_family = socket.AF_INET6
+
+    def server_bind(self) -> None:
+        # Windows mặc định IPV6_V6ONLY=1 (IPv6-only). Tắt đi để socket nhận
+        # cả kết nối IPv4 (mapped sang IPv6) -> một cổng, hai họ giao thức.
+        try:
+            self.socket.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 0)
+        except OSError:  # pragma: no cover - IPv6 bị tắt ở cấp OS
+            pass
+        super().server_bind()
 
 
 class AgentServer:
@@ -62,9 +98,31 @@ class AgentServer:
         self._config_lock = threading.Lock()
 
     # ------------------------------------------------------------------ #
+    def _make_httpd(self, handler) -> ThreadingHTTPServer:
+        """Tao HTTP server theo host.
+
+        - Host rong (`0.0.0.0` / `::` / "") -> **dual-stack**: bind `[::]` voi
+          `IPV6_V6ONLY=0` -> phu ca `127.0.0.1`, `::1`, `localhost` va IP LAN.
+          Neu IPv6 biet (IPv6 tat o cap OS) -> lui ve IPv4 thuan.
+        - Host cu the (vi du `127.0.0.1`) -> giu `AF_INET` de khong vô tinh
+          mo API ra mang (rang buoc bao mat A-8-6).
+        """
+        wildcard = self.host in ("0.0.0.0", "::", "")
+        if wildcard:
+            try:
+                return DualStackServer(("::", self.port), handler)
+            except OSError as exc:
+                LOG.warning(
+                    "Khong mo duoc dual-stack IPv6 tren [::]:%d (%s) "
+                    "- chuyen ve IPv4 thuan 0.0.0.0.",
+                    self.port, exc,
+                )
+        return ThreadingHTTPServer((self.host or "0.0.0.0", self.port), handler)
+
+    # ------------------------------------------------------------------ #
     def start(self) -> None:
         handler = _make_handler(self)
-        self._httpd = ThreadingHTTPServer((self.host, self.port), handler)
+        self._httpd = self._make_httpd(handler)
         self._httpd.daemon_threads = True
         self._thread = threading.Thread(
             target=self._httpd.serve_forever,
@@ -104,7 +162,9 @@ class AgentServer:
             "current_threshold_a": self.config.current_threshold_a,
             "voltage_min_v": self.config.voltage_min_v,
             "voltage_max_v": self.config.voltage_max_v,
-            "auth_required": bool(self.config.api_token),
+            # Token bat buoc chi khi API nghe ngoai localhost. Neu bind
+            # loopback thi khong can token du config con giu token cu.
+            "auth_required": bool(self.config.api_token) and not is_loopback(self.host),
         }
 
     # ------------------------------------------------------------------ #
@@ -177,22 +237,34 @@ def _make_handler(agent: AgentServer):
             body = json.dumps(payload, ensure_ascii=False, indent=2).encode("utf-8")
             self._send(status, body, "application/json; charset=utf-8")
 
-        def _authorized(self, query: Optional[Dict] = None) -> bool:
-            """Kiểm tra Bearer token nếu API được mở ra ngoài localhost.
+        def _authorized(
+            self,
+            query: Optional[Dict[str, list]] = None,
+            require_token: bool = False,
+        ) -> bool:
+            """Kiem tra Bearer token theo chinh sach A-8-6.
 
-            Khi bind loopback → không cần token (chỉ máy chủ rack truy cập).
-            Khi bind ngoài localhost → token là **bắt buộc**; nếu vì lý do gì
-            đó `api_token` lại rỗng thì **từ chối** (fail-closed) chứ không
-            mở API không có cửa.
+            - **GET**: bind loopback -> khong can token (chi may chu rack truy
+              cap); bind ngoai localhost -> token **bat buoc**, va neu
+              `api_token` rong thi **tu choi** (fail-closed).
+            - **POST** (`require_token=True`): luon yeu cau token hop le **neu
+              token da duoc cau hinh** — ke ca khi bind loopback; neu chua co
+              token thi chi cho phep khi bind loopback.
 
-            Ngoài header `Authorization`, chấp nhận thêm token trong query
-            string (`?token=...`) để mở được dashboard bằng link:
-            `http://host:8000/?token=xxx`. Việc này **chỉ** dành cho GET —
-            không có tác dụng với POST (mọi thao tác ghi vẫn phải dùng header).
+            Ngoai header `Authorization`, chap nhan them token trong query
+            string (`?token=...`) de mo dashboard bang link:
+            `http://host:8000/?token=xxx`. Viec nay **chi** danh cho GET —
+            khong co tac dung voi POST (moi thao tac ghi van phai dung header).
             """
+            # Vung tin cay: chi nghe tren loopback -> khong can token cho GET.
+            # Kiem tra TRUOC token de token cu con sot (du sinh o che do LAN)
+            # khong khoa nham API local.
+            if not require_token and is_loopback(agent.host):
+                return True
+
             token = agent.config.api_token
             if not token:
-                # Chỉ chấp nhận khi API thực sự chỉ nghe loopback.
+                # Chua co token: chi duoc phep o che do loopback.
                 return is_loopback(agent.host)
 
             provided = None
@@ -294,9 +366,10 @@ def _make_handler(agent: AgentServer):
             parsed = urlparse(self.path)
             path = parsed.path
 
-            # Mọi endpoint POST đều yêu cầu token, kể cả khi bind loopback —
-            # đây là endpoint thay đổi trạng thái.
-            if not self._authorized():
+            # Mọi endpoint POST đều yêu cầu token (khi token đã được cấu
+            # hình), kể cả khi bind loopback — đây là endpoint thay đổi trạng
+            # thái. Query `?token=` KHÔNG dùng được cho POST.
+            if not self._authorized(require_token=True):
                 self._json(401, {"error": "Unauthorized"})
                 return
 

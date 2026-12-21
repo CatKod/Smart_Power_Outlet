@@ -41,10 +41,15 @@ param(
     [string]$InstallDir = "C:\SmartPowerOutlet",
     [string]$ApiHost    = "127.0.0.1",
     [int]$ApiPort       = 8000,
+    [string]$AllowedSubnet = "LocalSubnet",
     [switch]$SkipRecovery
 )
 
 $ErrorActionPreference = "Stop"
+
+# Vung tin cay: API chi nghe tren loopback -> khong can token.
+# Dung chung bien nay cho config, firewall va thong bao cuoi script.
+$isLoopBack = ($ApiHost -in @("127.0.0.1", "localhost", "::1", "")) -or ($ApiHost -like "127.*")
 
 $ServiceName = "SmartPowerOutletAgent"
 $RepoRoot    = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)   # ...\Smart_Power_Outlet
@@ -123,6 +128,16 @@ $ConfigDir = Join-Path $env:ProgramData "SmartPowerOutlet"
 New-Item -ItemType Directory -Path $ConfigDir -Force | Out-Null
 
 $ConfigPath = Join-Path $ConfigDir "config.json"
+
+# Service đang chạy có thể ghi đè config.json ngược lại (poller lưu cấu hình
+# sau mỗi lần dò thiết bị) -> phải DỪNG service trước khi sửa file.
+$svcRunning = Get-Service -Name $ServiceName -ErrorAction SilentlyContinue
+if ($svcRunning -and $svcRunning.Status -ne "Stopped") {
+    Write-Host "      Dừng service để cập nhật cấu hình an toàn..." -ForegroundColor Yellow
+    Stop-Service -Name $ServiceName -Force
+    Start-Sleep -Seconds 2
+}
+
 if (-not (Test-Path $ConfigPath)) {
     $initial = @{
         schema_version         = 1
@@ -151,10 +166,58 @@ if (-not (Test-Path $ConfigPath)) {
         last_verified_utc      = $null
         extra                  = @{}
     }
-    $initial | ConvertTo-Json -Depth 5 | Set-Content -Path $ConfigPath -Encoding UTF8
+    # Ghi UTF-8 KHÔNG BOM: Python đọc bằng encoding="utf-8" nên BOM sẽ làm
+    # json.load() thất bại (PowerShell 5.1 mặc định ghi BOM).
+    $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+    [System.IO.File]::WriteAllText($ConfigPath, ($initial | ConvertTo-Json -Depth 10), $utf8NoBom)
     Write-Host "      Đã tạo $ConfigPath"
 } else {
-    Write-Host "      Cấu hình đã tồn tại, giữ nguyên: $ConfigPath"
+    # Cấu hình đã tồn tại -> HỢP NHẤT api_host / api_port theo tham số dòng lệnh
+    # (trước đây tham số bị bỏ qua hoàn toàn -> cài lại vẫn giữ cổng cũ).
+    # Mọi khóa khác (port COM đã dò được, slave_address, usb_location,
+    # api_token, ngưỡng cảnh báo, extra, và mọi khóa lạ) được GIỮ NGUYÊN.
+    Write-Host "      Cấu hình đã tồn tại — cập nhật api_host/api_port, giữ nguyên phần còn lại."
+    $raw = Get-Content -Path $ConfigPath -Raw -Encoding UTF8
+    $cfg = $raw | ConvertFrom-Json
+
+    # Gán giá trị mới (hỗ trợ cả trường hợp thuộc tính chưa từng tồn tại).
+    # Dùng `Add-Member -Force` chỉ khi khóa chưa có; nếu đã có thì gán trực tiếp
+    # để giữ nguyên thứ tự khóa trong file.
+    if ($cfg.PSObject.Properties.Name -contains "api_host") {
+        $cfg.api_host = $ApiHost
+    } else {
+        $cfg | Add-Member -NotePropertyName "api_host" -NotePropertyValue $ApiHost
+    }
+    if ($cfg.PSObject.Properties.Name -contains "api_port") {
+        $cfg.api_port = [int]$ApiPort
+    } else {
+        $cfg | Add-Member -NotePropertyName "api_port" -NotePropertyValue ([int]$ApiPort)
+    }
+
+    # API chuyển về loopback -> token KHÔNG còn cần thiết. Xoá token cũ
+    # (sinh ra khi từng mở ra LAN) để không khoá nhầm API local, và xoá luôn
+    # file token để không lọt bí mật cũ. Khi mở ra LAN thì GIỮ NGUYÊN token.
+    $TokenPath = Join-Path $ConfigDir "api_token.txt"
+    if ($isLoopBack) {
+        if ($cfg.PSObject.Properties.Name -contains "api_token") {
+            $cfg.api_token = $null
+        } else {
+            $cfg | Add-Member -NotePropertyName "api_token" -NotePropertyValue $null
+        }
+        if (Test-Path $TokenPath) {
+            Remove-Item -Path $TokenPath -Force -ErrorAction SilentlyContinue
+            Write-Host "      Đã xoá token cũ (API chuyển về loopback — không cần xác thực)."
+        }
+    }
+
+    # Ghi atomically (file tạm + Move) để không để lại config hỏng khi mất điện.
+    # Ghi UTF-8 KHÔNG BOM: Python đọc bằng encoding="utf-8" (không
+    # utf-8-sig) nên BOM sẽ làm json.load() thất bại.
+    $tmpPath = "$ConfigPath.tmp"
+    $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+    [System.IO.File]::WriteAllText($tmpPath, ($cfg | ConvertTo-Json -Depth 10), $utf8NoBom)
+    Move-Item -Path $tmpPath -Destination $ConfigPath -Force
+    Write-Host "      api_host=$ApiHost  api_port=$ApiPort"
 }
 
 # --- 4. Đăng ký service -----------------------------------------------------
@@ -182,17 +245,37 @@ if (-not $SkipRecovery) {
 }
 
 # --- 6. Firewall (chỉ khi bind ngoài localhost) -----------------------------
-if ($ApiHost -ne "127.0.0.1" -and $ApiHost -ne "localhost") {
-    Write-Host "[6/6] Mở firewall cho cổng $ApiPort..." -ForegroundColor Yellow
-    $ruleName = "Smart Power Outlet Agent API ($ApiPort)"
-    if (-not (Get-NetFirewallRule -DisplayName $ruleName -ErrorAction SilentlyContinue)) {
-        New-NetFirewallRule -DisplayName $ruleName `
-            -Direction Inbound -LocalPort $ApiPort -Protocol TCP -Action Allow | Out-Null
-    }
-} else {
-    Write-Host "[6/6] API chỉ bind localhost — không cần rule firewall." -ForegroundColor Yellow
-}
+# Rule được giới hạn:
+#   - Profile  : Domain, Private (KHÔNG mở trên mạng công cộng / Public).
+#   - Remote   : chỉ LocalSubnet — không phơi nhiễm ra Internet qua NAT.
+#   - Program  : khoá theo python.exe của venv. KHÔNG dùng tham số -Service:
+#     pywin32 đăng ký service với SERVICE_SID_TYPE=NONE nên WFP sẽ DROP gói
+#     tin (âm thầm chặn) nếu rule gắn theo Service SID.
+# Tên rule cố định + dọn rule cũ để không để lại cổng rác mở khi đổi port.
+$FirewallRuleName = "SmartPowerOutletAgent-API-Inbound"
 
+Get-NetFirewallRule -DisplayName "Smart Power Outlet Agent API*" -ErrorAction SilentlyContinue |
+    Remove-NetFirewallRule -ErrorAction SilentlyContinue
+Get-NetFirewallRule -Name $FirewallRuleName -ErrorAction SilentlyContinue |
+    Remove-NetFirewallRule -ErrorAction SilentlyContinue
+
+if (-not $isLoopBack) {
+    Write-Host "[6/6] Mở firewall cho cổng $ApiPort (LAN)..." -ForegroundColor Yellow
+    New-NetFirewallRule -Name $FirewallRuleName `
+        -DisplayName "Smart Power Outlet Agent API (TCP-In $ApiPort)" `
+        -Description "Cho phep truy cap giam sat Smart Power Outlet Agent qua REST API tu mang LAN." `
+        -Direction Inbound `
+        -Action Allow `
+        -Protocol TCP `
+        -LocalPort $ApiPort `
+        -Profile Domain, Private `
+        -RemoteAddress $AllowedSubnet `
+        -Program $PyExe `
+        -Enabled True | Out-Null
+    Write-Host "      Rule: $FirewallRuleName | Profile=Domain,Private | Remote=$AllowedSubnet"
+} else {
+    Write-Host "[6/6] API chỉ bind localhost — không cần rule firewall (đã gỡ rule cũ)." -ForegroundColor Yellow
+}
 # --- Khởi động ---------------------------------------------------------------
 Write-Host ""
 Write-Host "Đang khởi động service..." -ForegroundColor Yellow
@@ -208,6 +291,32 @@ Write-Host "  Trạng thái  : $($svc.Status)"
 Write-Host "  API        : http://${ApiHost}:${ApiPort}/"
 Write-Host "  Log        : $ConfigDir\logs\agent.log"
 Write-Host "  Cấu hình   : $ConfigPath"
+Write-Host ""
+
+# API bind ngoài localhost -> token BẮT BUỘC. Service tự sinh token ở lần
+# chạy đầu tiên (pc_agent.auth.ensure_token) và ghi ra api_token.txt.
+if (-not $isLoopBack) {
+    $TokenPath = Join-Path $ConfigDir "api_token.txt"
+    $token = $null
+    for ($i = 0; $i -lt 10; $i++) {
+        if (Test-Path $TokenPath) {
+            $token = (Get-Content -Path $TokenPath -Raw -Encoding UTF8).Trim()
+            if ($token) { break }
+        }
+        Start-Sleep -Milliseconds 500
+    }
+    Write-Host "  Xác thực   : BẮT BUỘC (API mở ra ngoài localhost)" -ForegroundColor Yellow
+    if ($token) {
+        Write-Host "  Token file : $TokenPath" -ForegroundColor Gray
+        Write-Host "  Test       : curl -H `"Authorization: Bearer <token>`" http://${ApiHost}:${ApiPort}/api/status" -ForegroundColor Gray
+        Write-Host "  Web UI     : http://${ApiHost}:${ApiPort}/?token=<token>" -ForegroundColor Gray
+    } else {
+        Write-Host "  [CẢNH BÁO] Chưa thấy $TokenPath — kiểm tra $ConfigDir\logs\agent.log" -ForegroundColor Red
+    }
+} else {
+    Write-Host "  Xác thực   : TẮT (chỉ truy cập từ loopback)" -ForegroundColor Gray
+}
+
 Write-Host ""
 Write-Host "  Kiểm tra   : sc.exe query $ServiceName"
 Write-Host "  Gỡ bỏ      : .\uninstall_service.ps1"
