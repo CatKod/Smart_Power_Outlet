@@ -1,0 +1,132 @@
+{
+  "name": "SmartOutlet_v2_VN_DIY",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-20 23:41:34",
+  "updated_at": "2026-12-20 23:41:34",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "99f34c9a08964543",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "e89f07f61477b2e9": {
+        "uuid": "e89f07f61477b2e9",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "f6e7845a68b5004e": {
+        "uuid": "f6e7845a68b5004e",
+        "name": "Schematic1",
+        "board": "e89f07f61477b2e9",
+        "source": "",
+        "version": "1797824089628",
+        "updateTime": 1797824089628
+      }
+    },
+    "sheets": {
+      "d57a17365c4242e4": {
+        "uuid": "d57a17365c4242e4",
+        "title": "COMM_AND_I2C",
+        "schematic_uuid": "f6e7845a68b5004e",
+        "zIndex": 3,
+        "source": "",
+        "version": "1797824088805",
+        "updateTime": 1797824088805
+      },
+      "7688e5268dd3ee50": {
+        "uuid": "7688e5268dd3ee50",
+        "title": "MCU_ESP32S3",
+        "schematic_uuid": "f6e7845a68b5004e",
+        "zIndex": 5,
+        "source": "",
+        "version": "1797789738852",
+        "updateTime": 1797789738852
+      },
+      "80ba1b5b11c9f3f5": {
+        "uuid": "80ba1b5b11c9f3f5",
+        "title": "OVERVIEW",
+        "schematic_uuid": "f6e7845a68b5004e",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797786462027",
+        "updateTime": 1797786462027
+      },
+      "bb0f859a2f4ff512": {
+        "uuid": "bb0f859a2f4ff512",
+        "title": "POWER_SUPPLY",
+        "schematic_uuid": "f6e7845a68b5004e",
+        "zIndex": 2,
+        "source": "",
+        "version": "1797824078995",
+        "updateTime": 1797824078995
+      },
+      "d2bbca3a0eaea884": {
+        "uuid": "d2bbca3a0eaea884",
+        "title": "RELAY_3CH",
+        "schematic_uuid": "f6e7845a68b5004e",
+        "zIndex": 4,
+        "source": "",
+        "version": "1797824089628",
+        "updateTime": 1797824089628
+      }
+    },
+    "pcbs": {
+      "4a4f36dcaad0929a": {
+        "uuid": "4a4f36dcaad0929a",
+        "title": "PCB1",
+        "board": "e89f07f61477b2e9",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797825091317",
+        "updateTime": 1797825091317
+      }
+    },
+    "panels": {
+      "5c14e4f85096046f": {
+        "uuid": "5c14e4f85096046f",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "99f34c9a08964543",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}

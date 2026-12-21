@@ -1,0 +1,128 @@
+{
+  "native_copper_mm": [
+    [
+      "F.Cu",
+      0.07
+    ],
+    [
+      "B.Cu",
+      0.07
+    ]
+  ],
+  "min_hv_selv_pad_center_mm": 999.0,
+  "min_hv_selv_pair": [
+    null,
+    null
+  ],
+  "min_l_to_n_pad_center_mm": 999.0,
+  "min_l_to_n_pair": [
+    null,
+    null
+  ],
+  "selv_2oz_25c": {
+    "label": "SELV_VN_DIY_2oz_25C",
+    "solve_s": 7.2,
+    "warnings": [],
+    "loads": [
+      {
+        "name": "K1_Coil",
+        "current_a": 0.076,
+        "v_effective": 4.99285,
+        "drop_mv": 7.15,
+        "drop_pct": 0.143,
+        "verdict": "PASS"
+      },
+      {
+        "name": "K2_Coil",
+        "current_a": 0.076,
+        "v_effective": 4.98915,
+        "drop_mv": 10.852,
+        "drop_pct": 0.217,
+        "verdict": "PASS"
+      },
+      {
+        "name": "K3_Coil",
+        "current_a": 0.076,
+        "v_effective": 4.98753,
+        "drop_mv": 12.471,
+        "drop_pct": 0.249,
+        "verdict": "PASS"
+      },
+      {
+        "name": "CN1B_PZEM",
+        "current_a": 0.025,
+        "v_effective": 4.99022,
+        "drop_mv": 9.778,
+        "drop_pct": 0.196,
+        "verdict": "PASS"
+      },
+      {
+        "name": "U1_ESP32S3",
+        "current_a": 0.25,
+        "v_effective": 3.28972,
+        "drop_mv": 10.283,
+        "drop_pct": 0.312,
+        "verdict": "PASS"
+      },
+      {
+        "name": "U9_CH340C",
+        "current_a": 0.015,
+        "v_effective": 3.28582,
+        "drop_mv": 14.185,
+        "drop_pct": 0.43,
+        "verdict": "PASS"
+      },
+      {
+        "name": "J_I2C_Ext",
+        "current_a": 0.02,
+        "v_effective": 3.28587,
+        "drop_mv": 14.126,
+        "drop_pct": 0.428,
+        "verdict": "PASS"
+      },
+      {
+        "name": "J_EXP_Ext",
+        "current_a": 0.03,
+        "v_effective": 3.28619,
+        "drop_mv": 13.813,
+        "drop_pct": 0.419,
+        "verdict": "PASS"
+      }
+    ],
+    "thermal": {
+      "ambient_c": 25.0,
+      "t_max_c": 83.24,
+      "dt_rise_c": 58.24,
+      "hottest_xy_mm": [
+        46.2,
+        -36.0
+      ],
+      "heat_total_w": 2.865
+    }
+  },
+  "hv_10a_k3_2oz": {
+    "label": "HV_VN_DIY_10A_K3_2oz",
+    "solve_s": 1.41,
+    "warnings": [],
+    "loads": [
+      {
+        "name": "J4_CH3_Load",
+        "current_a": 10.0,
+        "v_effective": 219.3697,
+        "drop_mv": 630.299,
+        "drop_pct": 0.286,
+        "verdict": ""
+      }
+    ],
+    "thermal": {
+      "ambient_c": 25.0,
+      "t_max_c": 65.21,
+      "dt_rise_c": 40.21,
+      "hottest_xy_mm": [
+        15.0,
+        -80.4
+      ],
+      "heat_total_w": 2.303
+    }
+  }
+}
