@@ -1,0 +1,89 @@
+{
+  "base": {
+    "brep_valid": true,
+    "bbox_mm": {
+      "x": [
+        -13.5,
+        183.5
+      ],
+      "y": [
+        -4.3,
+        109.3
+      ],
+      "z": [
+        0.0,
+        28.4
+      ],
+      "size": [
+        197.0,
+        113.6,
+        28.4
+      ]
+    },
+    "volume_cm3": 97.42,
+    "est_petg_mass_g": 123.7
+  },
+  "lid": {
+    "brep_valid": true,
+    "bbox_mm": {
+      "x": [
+        -13.5,
+        183.5
+      ],
+      "y": [
+        -4.3,
+        109.3
+      ],
+      "z": [
+        12.2,
+        40.6
+      ],
+      "size": [
+        197.0,
+        113.6,
+        28.4
+      ]
+    },
+    "volume_cm3": 75.65,
+    "est_petg_mass_g": 96.1
+  },
+  "pcb_ref": {
+    "brep_valid": true,
+    "bbox_mm": {
+      "x": [
+        0.0,
+        170.0
+      ],
+      "y": [
+        0.0,
+        105.0
+      ],
+      "z": [
+        8.6,
+        33.2
+      ],
+      "size": [
+        170.0,
+        105.0,
+        24.6
+      ]
+    },
+    "volume_cm3": 85.52,
+    "est_petg_mass_g": 108.6
+  },
+  "interferences_mm3": {
+    "base_vs_lid": 0.0,
+    "base_vs_pcb": 0.0,
+    "lid_vs_pcb": 0.0
+  },
+  "interference_free": true,
+  "key_clearances_mm": {
+    "pcb_under_clearance": 6.0,
+    "ps1_top_headroom": 4.8,
+    "hv_barrier_rib_x": 54.0,
+    "hv_barrier_gap_to_ps1_y": 1.85,
+    "hv_barrier_gap_above_pcb": 2.0,
+    "lip_radial_clearance": 0.25,
+    "vent_slot_width_ip2x": 2.2
+  }
+}
