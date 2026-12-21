@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "easyeda-pro": {
+      "command": "D:\\Program Files\\easyeda-pro\\easyeda-pro.exe",
+      "args": ["--mcp", "stdio"]
+    },
+    "easyeda-agent": {
+      "command": "C:\\Program Files\\nodejs\\node.exe",
+      "args": ["D:\\GitHub\\easyeda-agent\\mcp\\src\\server.mjs"],
+      "env": {
+        "EASYEDA_BIN": "C:\\Users\\kimvi\\.local\\bin\\easyeda.exe",
+        "EASYEDA_CONNECTOR_ORIGINS": "https://client,client"
+      }
+    }
+  }
+}

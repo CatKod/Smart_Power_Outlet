@@ -1,0 +1,1 @@
+﻿await eda.dmt_EditorControl.openDocument("4a4f36dcaad0929a"); await new Promise(r => setTimeout(r, 800)); const ok = await eda.pcb_Document.importChanges(); await new Promise(r => setTimeout(r, 2000)); const comps = await eda.pcb_PrimitiveComponent.getAll(); return { imported: ok, count: comps ? comps.length : 0 };

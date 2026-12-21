@@ -1,0 +1,926 @@
+{
+  "orig_epro2_copper_mm": [
+    [
+      "F.Cu",
+      0.03503
+    ],
+    [
+      "B.Cu",
+      0.035
+    ]
+  ],
+  "simulated_copper_mm": 0.07,
+  "selv_2oz_25c": {
+    "label": "SELV_2oz_25C",
+    "solve_s": 7.83,
+    "warnings": [
+      "GND: 3 copper island(s) (273 mesh nodes) are not connected to a source and were left out"
+    ],
+    "vrms": [
+      {
+        "name": "PS1_5V",
+        "v_out": 5.0,
+        "i_out_a": 0.573,
+        "v_in": null,
+        "p_loss_w": null,
+        "passed": true
+      },
+      {
+        "name": "U3_3V3",
+        "v_out": 3.30007,
+        "i_out_a": 0.315,
+        "v_in": 4.99033,
+        "p_loss_w": 0.5574,
+        "passed": true
+      }
+    ],
+    "loads": [
+      {
+        "name": "K1_Coil",
+        "current_a": 0.076,
+        "nominal_v": 5.0,
+        "v_supply": 4.99362,
+        "v_ground": 0.0001,
+        "v_effective": 4.99352,
+        "drop_mv": 6.477,
+        "drop_pct": 0.13,
+        "verdict": "PASS"
+      },
+      {
+        "name": "K2_Coil",
+        "current_a": 0.076,
+        "nominal_v": 5.0,
+        "v_supply": 4.98974,
+        "v_ground": 0.00028,
+        "v_effective": 4.98946,
+        "drop_mv": 10.542,
+        "drop_pct": 0.211,
+        "verdict": "PASS"
+      },
+      {
+        "name": "K3_Coil",
+        "current_a": 0.076,
+        "nominal_v": 5.0,
+        "v_supply": 4.98749,
+        "v_ground": 0.00021,
+        "v_effective": 4.98728,
+        "drop_mv": 12.722,
+        "drop_pct": 0.254,
+        "verdict": "PASS"
+      },
+      {
+        "name": "CN1B_PZEM",
+        "current_a": 0.025,
+        "nominal_v": 5.0,
+        "v_supply": 4.9868,
+        "v_ground": 0.00013,
+        "v_effective": 4.98667,
+        "drop_mv": 13.335,
+        "drop_pct": 0.267,
+        "verdict": "PASS"
+      },
+      {
+        "name": "U1_ESP32S3",
+        "current_a": 0.25,
+        "nominal_v": 3.3,
+        "v_supply": 3.29409,
+        "v_ground": 0.00012,
+        "v_effective": 3.29397,
+        "drop_mv": 6.026,
+        "drop_pct": 0.183,
+        "verdict": "PASS"
+      },
+      {
+        "name": "U9_CH340C",
+        "current_a": 0.015,
+        "nominal_v": 3.3,
+        "v_supply": 3.29015,
+        "v_ground": 0.00015,
+        "v_effective": 3.29,
+        "drop_mv": 9.997,
+        "drop_pct": 0.303,
+        "verdict": "PASS"
+      },
+      {
+        "name": "J_I2C_Ext",
+        "current_a": 0.02,
+        "nominal_v": 3.3,
+        "v_supply": 3.28999,
+        "v_ground": 0.00012,
+        "v_effective": 3.28988,
+        "drop_mv": 10.123,
+        "drop_pct": 0.307,
+        "verdict": "PASS"
+      },
+      {
+        "name": "J_EXP_Ext",
+        "current_a": 0.03,
+        "nominal_v": 3.3,
+        "v_supply": 3.29049,
+        "v_ground": 0.00013,
+        "v_effective": 3.29036,
+        "drop_mv": 9.641,
+        "drop_pct": 0.292,
+        "verdict": "PASS"
+      }
+    ],
+    "groups": [
+      {
+        "net": "+3V3",
+        "v_min": 3.28999,
+        "v_max": 3.30007,
+        "span_mv": 10.077,
+        "max_j_a_mm2": 18.936,
+        "max_via_a": 0.065,
+        "via_count": 19,
+        "p_copper_mw": 2.118,
+        "p_via_mw": 0.014,
+        "series": []
+      },
+      {
+        "net": "+5V",
+        "v_min": 4.9868,
+        "v_max": 5.0,
+        "span_mv": 13.203,
+        "max_j_a_mm2": 24.167,
+        "max_via_a": 0.101,
+        "via_count": 13,
+        "p_copper_mw": 5.626,
+        "p_via_mw": 0.013,
+        "series": []
+      },
+      {
+        "net": "GND",
+        "v_min": 0.0,
+        "v_max": 0.00028,
+        "span_mv": 0.278,
+        "max_j_a_mm2": 5.446,
+        "max_via_a": 0.0462,
+        "via_count": 48,
+        "p_copper_mw": 0.08,
+        "p_via_mw": 0.007,
+        "series": []
+      }
+    ],
+    "thermal": {
+      "ambient_c": 25.0,
+      "t_max_c": 77.19,
+      "dt_rise_c": 52.19,
+      "hottest_xy_mm": [
+        46.2,
+        -57.6
+      ],
+      "heat_total_w": 2.865,
+      "heat_by_kind_w": {
+        "copper": 0.0078,
+        "vias": 0.0,
+        "VRM conversion": 0.5574,
+        "loads": 2.2998
+      },
+      "vrm_loss_w": 0.5574,
+      "link_loss_w": 0.0,
+      "history": [
+        {
+          "iteration": 1,
+          "heat_w": 2.8650000000571456,
+          "t_max": 77.18815300095474,
+          "dt_max": 52.18815300095474
+        },
+        {
+          "iteration": 2,
+          "heat_w": 2.865000000004296,
+          "t_max": 77.18563029494103,
+          "dt_max": 0.005218211320453747
+        },
+        {
+          "iteration": 3,
+          "heat_w": 2.8649999999729334,
+          "t_max": 77.18562998905216,
+          "dt_max": 4.941038440620105e-07
+        },
+        {
+          "iteration": 4,
+          "heat_w": 2.865000000086442,
+          "t_max": 77.18562998911017,
+          "dt_max": 2.564320311648771e-09
+        }
+      ]
+    }
+  },
+  "selv_2oz_45c": {
+    "label": "SELV_2oz_45C_Enclosed",
+    "solve_s": 7.38,
+    "warnings": [
+      "GND: 3 copper island(s) (273 mesh nodes) are not connected to a source and were left out"
+    ],
+    "vrms": [
+      {
+        "name": "PS1_5V",
+        "v_out": 5.0,
+        "i_out_a": 0.573,
+        "v_in": null,
+        "p_loss_w": null,
+        "passed": true
+      },
+      {
+        "name": "U3_3V3",
+        "v_out": 3.30008,
+        "i_out_a": 0.315,
+        "v_in": 4.98963,
+        "p_loss_w": 0.5572,
+        "passed": true
+      }
+    ],
+    "loads": [
+      {
+        "name": "K1_Coil",
+        "current_a": 0.076,
+        "nominal_v": 5.0,
+        "v_supply": 4.99315,
+        "v_ground": 0.00011,
+        "v_effective": 4.99305,
+        "drop_mv": 6.953,
+        "drop_pct": 0.139,
+        "verdict": "PASS"
+      },
+      {
+        "name": "K2_Coil",
+        "current_a": 0.076,
+        "nominal_v": 5.0,
+        "v_supply": 4.98898,
+        "v_ground": 0.0003,
+        "v_effective": 4.98868,
+        "drop_mv": 11.318,
+        "drop_pct": 0.226,
+        "verdict": "PASS"
+      },
+      {
+        "name": "K3_Coil",
+        "current_a": 0.076,
+        "nominal_v": 5.0,
+        "v_supply": 4.98657,
+        "v_ground": 0.00023,
+        "v_effective": 4.98634,
+        "drop_mv": 13.66,
+        "drop_pct": 0.273,
+        "verdict": "PASS"
+      },
+      {
+        "name": "CN1B_PZEM",
+        "current_a": 0.025,
+        "nominal_v": 5.0,
+        "v_supply": 4.98582,
+        "v_ground": 0.00014,
+        "v_effective": 4.98568,
+        "drop_mv": 14.321,
+        "drop_pct": 0.286,
+        "verdict": "PASS"
+      },
+      {
+        "name": "U1_ESP32S3",
+        "current_a": 0.25,
+        "nominal_v": 3.3,
+        "v_supply": 3.29367,
+        "v_ground": 0.00013,
+        "v_effective": 3.29354,
+        "drop_mv": 6.463,
+        "drop_pct": 0.196,
+        "verdict": "PASS"
+      },
+      {
+        "name": "U9_CH340C",
+        "current_a": 0.015,
+        "nominal_v": 3.3,
+        "v_supply": 3.28943,
+        "v_ground": 0.00016,
+        "v_effective": 3.28927,
+        "drop_mv": 10.734,
+        "drop_pct": 0.325,
+        "verdict": "PASS"
+      },
+      {
+        "name": "J_I2C_Ext",
+        "current_a": 0.02,
+        "nominal_v": 3.3,
+        "v_supply": 3.28926,
+        "v_ground": 0.00013,
+        "v_effective": 3.28913,
+        "drop_mv": 10.869,
+        "drop_pct": 0.329,
+        "verdict": "PASS"
+      },
+      {
+        "name": "J_EXP_Ext",
+        "current_a": 0.03,
+        "nominal_v": 3.3,
+        "v_supply": 3.28978,
+        "v_ground": 0.00014,
+        "v_effective": 3.28965,
+        "drop_mv": 10.351,
+        "drop_pct": 0.314,
+        "verdict": "PASS"
+      }
+    ],
+    "groups": [
+      {
+        "net": "+3V3",
+        "v_min": 3.28926,
+        "v_max": 3.30008,
+        "span_mv": 10.819,
+        "max_j_a_mm2": 18.936,
+        "max_via_a": 0.065,
+        "via_count": 19,
+        "p_copper_mw": 2.273,
+        "p_via_mw": 0.015,
+        "series": []
+      },
+      {
+        "net": "+5V",
+        "v_min": 4.98582,
+        "v_max": 5.0,
+        "span_mv": 14.179,
+        "max_j_a_mm2": 24.167,
+        "max_via_a": 0.101,
+        "via_count": 13,
+        "p_copper_mw": 6.039,
+        "p_via_mw": 0.013,
+        "series": []
+      },
+      {
+        "net": "GND",
+        "v_min": 0.0,
+        "v_max": 0.0003,
+        "span_mv": 0.299,
+        "max_j_a_mm2": 5.446,
+        "max_via_a": 0.0462,
+        "via_count": 48,
+        "p_copper_mw": 0.086,
+        "p_via_mw": 0.008,
+        "series": []
+      }
+    ],
+    "thermal": {
+      "ambient_c": 45.0,
+      "t_max_c": 97.18,
+      "dt_rise_c": 52.18,
+      "hottest_xy_mm": [
+        46.2,
+        -57.6
+      ],
+      "heat_total_w": 2.865,
+      "heat_by_kind_w": {
+        "copper": 0.0084,
+        "vias": 0.0,
+        "VRM conversion": 0.5572,
+        "loads": 2.2994
+      },
+      "vrm_loss_w": 0.5572,
+      "link_loss_w": 0.0,
+      "history": [
+        {
+          "iteration": 1,
+          "heat_w": 2.8650000000247084,
+          "t_max": 97.1837830810073,
+          "dt_max": 52.183783081007306
+        },
+        {
+          "iteration": 2,
+          "heat_w": 2.865000000015612,
+          "t_max": 97.18125987157063,
+          "dt_max": 0.005219042699437182
+        },
+        {
+          "iteration": 3,
+          "heat_w": 2.865000000002075,
+          "t_max": 97.18125956561731,
+          "dt_max": 4.942576197208837e-07
+        },
+        {
+          "iteration": 4,
+          "heat_w": 2.8649999999870364,
+          "t_max": 97.18125956558457,
+          "dt_max": 3.362572442711098e-10
+        }
+      ]
+    }
+  },
+  "hv_10a_3ch_2oz": {
+    "label": "HV_10A_3CH_2oz",
+    "solve_s": 1.44,
+    "warnings": [],
+    "vrms": [
+      {
+        "name": "AC_MAINS_J1",
+        "v_out": 220.0,
+        "i_out_a": 10.0,
+        "v_in": null,
+        "p_loss_w": null,
+        "passed": true
+      }
+    ],
+    "loads": [
+      {
+        "name": "J2_CH1_Load",
+        "current_a": 3.333,
+        "nominal_v": 220.0,
+        "v_supply": 219.72024,
+        "v_ground": 0.03083,
+        "v_effective": 219.6894,
+        "drop_mv": 310.595,
+        "drop_pct": 0.141,
+        "verdict": ""
+      },
+      {
+        "name": "J3_CH2_Load",
+        "current_a": 3.333,
+        "nominal_v": 220.0,
+        "v_supply": 219.70869,
+        "v_ground": 0.0438,
+        "v_effective": 219.66489,
+        "drop_mv": 335.109,
+        "drop_pct": 0.152,
+        "verdict": ""
+      },
+      {
+        "name": "J4_CH3_Load",
+        "current_a": 3.334,
+        "nominal_v": 220.0,
+        "v_supply": 219.70304,
+        "v_ground": 0.05014,
+        "v_effective": 219.6529,
+        "drop_mv": 347.097,
+        "drop_pct": 0.158,
+        "verdict": ""
+      }
+    ],
+    "groups": [
+      {
+        "net": "HV_L_FUSED (+4 nets)",
+        "v_min": 219.70304,
+        "v_max": 220.0,
+        "span_mv": 296.957,
+        "max_j_a_mm2": 108.555,
+        "max_via_a": 10.0,
+        "via_count": 14,
+        "p_copper_mw": 852.562,
+        "p_via_mw": 40.86,
+        "series": [
+          {
+            "name": "F1_Fuse10A",
+            "i_a": 10.0,
+            "dv_mv": 100.0,
+            "p_mw": 1000.0
+          },
+          {
+            "name": "K1_Contact",
+            "i_a": 3.333,
+            "dv_mv": 99.99,
+            "p_mw": 333.27
+          },
+          {
+            "name": "K2_Contact",
+            "i_a": 3.333,
+            "dv_mv": 99.99,
+            "p_mw": 333.27
+          },
+          {
+            "name": "K3_Contact",
+            "i_a": 3.334,
+            "dv_mv": 100.02,
+            "p_mw": 333.47
+          }
+        ]
+      },
+      {
+        "net": "HV_N",
+        "v_min": 0.0,
+        "v_max": 0.05014,
+        "span_mv": 50.14,
+        "max_j_a_mm2": 109.164,
+        "max_via_a": 0.0,
+        "via_count": 6,
+        "p_copper_mw": 415.933,
+        "p_via_mw": 0.0,
+        "series": []
+      }
+    ],
+    "thermal": {
+      "ambient_c": 25.0,
+      "t_max_c": 61.91,
+      "dt_rise_c": 36.91,
+      "hottest_xy_mm": [
+        15.0,
+        -80.4
+      ],
+      "heat_total_w": 1.3094,
+      "heat_by_kind_w": {
+        "copper": 1.2685,
+        "vias": 0.0409
+      },
+      "vrm_loss_w": 0.0,
+      "link_loss_w": 2.0,
+      "history": [
+        {
+          "iteration": 1,
+          "heat_w": 1.1912406845701002,
+          "t_max": 57.84823466890402,
+          "dt_max": 32.84823466890402
+        },
+        {
+          "iteration": 2,
+          "heat_w": 1.2977047769711805,
+          "t_max": 61.48244328582238,
+          "dt_max": 3.637334188090229
+        },
+        {
+          "iteration": 3,
+          "heat_w": 1.3082761781442378,
+          "t_max": 61.8681585476001,
+          "dt_max": 0.3864177038261687
+        },
+        {
+          "iteration": 4,
+          "heat_w": 1.3093540745405492,
+          "t_max": 61.90846510406543,
+          "dt_max": 0.04039628384600036
+        }
+      ]
+    }
+  },
+  "hv_10a_k3_2oz": {
+    "label": "HV_10A_K3_2oz",
+    "solve_s": 1.63,
+    "warnings": [],
+    "vrms": [
+      {
+        "name": "AC_MAINS_J1",
+        "v_out": 220.0,
+        "i_out_a": 10.0,
+        "v_in": null,
+        "p_loss_w": null,
+        "passed": true
+      }
+    ],
+    "loads": [
+      {
+        "name": "J4_CH3_Load",
+        "current_a": 10.0,
+        "nominal_v": 220.0,
+        "v_supply": 219.44461,
+        "v_ground": 0.07807,
+        "v_effective": 219.36654,
+        "drop_mv": 633.458,
+        "drop_pct": 0.288,
+        "verdict": ""
+      }
+    ],
+    "groups": [
+      {
+        "net": "HV_L_FUSED (+4 nets)",
+        "v_min": 219.44461,
+        "v_max": 220.0,
+        "span_mv": 555.389,
+        "max_j_a_mm2": 108.992,
+        "max_via_a": 10.0,
+        "via_count": 14,
+        "p_copper_mw": 1512.761,
+        "p_via_mw": 41.132,
+        "series": [
+          {
+            "name": "F1_Fuse10A",
+            "i_a": 10.0,
+            "dv_mv": 100.0,
+            "p_mw": 1000.0
+          },
+          {
+            "name": "K1_Contact",
+            "i_a": 0.0,
+            "dv_mv": 0.0,
+            "p_mw": 0.0
+          },
+          {
+            "name": "K2_Contact",
+            "i_a": -0.0,
+            "dv_mv": 0.0,
+            "p_mw": 0.0
+          },
+          {
+            "name": "K3_Contact",
+            "i_a": 10.0,
+            "dv_mv": 300.0,
+            "p_mw": 3000.0
+          }
+        ]
+      },
+      {
+        "net": "HV_N",
+        "v_min": 0.0,
+        "v_max": 0.07807,
+        "span_mv": 78.069,
+        "max_j_a_mm2": 108.933,
+        "max_via_a": 0.0,
+        "via_count": 6,
+        "p_copper_mw": 780.686,
+        "p_via_mw": 0.0,
+        "series": []
+      }
+    ],
+    "thermal": {
+      "ambient_c": 25.0,
+      "t_max_c": 65.86,
+      "dt_rise_c": 40.86,
+      "hottest_xy_mm": [
+        15.0,
+        -80.4
+      ],
+      "heat_total_w": 2.3346,
+      "heat_by_kind_w": {
+        "copper": 2.2934,
+        "vias": 0.0411
+      },
+      "vrm_loss_w": 0.0,
+      "link_loss_w": 4.0,
+      "history": [
+        {
+          "iteration": 1,
+          "heat_w": 2.060401636119888,
+          "t_max": 60.789250696639435,
+          "dt_max": 35.789250696639435
+        },
+        {
+          "iteration": 2,
+          "heat_w": 2.3024582740093327,
+          "t_max": 65.25622236660242,
+          "dt_max": 4.46697166996298
+        },
+        {
+          "iteration": 3,
+          "heat_w": 2.3311630281538513,
+          "t_max": 65.79751570045588,
+          "dt_max": 0.54129333385346
+        },
+        {
+          "iteration": 4,
+          "heat_w": 2.3345790145525975,
+          "t_max": 65.86237524807723,
+          "dt_max": 0.06485954762135293
+        }
+      ]
+    }
+  },
+  "hv_10a_k3_1oz": {
+    "label": "HV_10A_K3_1oz",
+    "solve_s": 1.37,
+    "warnings": [],
+    "vrms": [
+      {
+        "name": "AC_MAINS_J1",
+        "v_out": 220.0,
+        "i_out_a": 10.0,
+        "v_in": null,
+        "p_loss_w": null,
+        "passed": true
+      }
+    ],
+    "loads": [
+      {
+        "name": "J4_CH3_Load",
+        "current_a": 10.0,
+        "nominal_v": 220.0,
+        "v_supply": 219.24414,
+        "v_ground": 0.18232,
+        "v_effective": 219.06181,
+        "drop_mv": 938.188,
+        "drop_pct": 0.426,
+        "verdict": ""
+      }
+    ],
+    "groups": [
+      {
+        "net": "HV_L_FUSED (+4 nets)",
+        "v_min": 219.24414,
+        "v_max": 220.0,
+        "span_mv": 755.864,
+        "max_j_a_mm2": 217.83,
+        "max_via_a": 10.0,
+        "via_count": 14,
+        "p_copper_mw": 3512.29,
+        "p_via_mw": 46.345,
+        "series": [
+          {
+            "name": "F1_Fuse10A",
+            "i_a": 10.0,
+            "dv_mv": 100.0,
+            "p_mw": 1000.0
+          },
+          {
+            "name": "K1_Contact",
+            "i_a": -0.0,
+            "dv_mv": 0.0,
+            "p_mw": 0.0
+          },
+          {
+            "name": "K2_Contact",
+            "i_a": -0.0,
+            "dv_mv": 0.0,
+            "p_mw": 0.0
+          },
+          {
+            "name": "K3_Contact",
+            "i_a": 10.0,
+            "dv_mv": 300.0,
+            "p_mw": 3000.0
+          }
+        ]
+      },
+      {
+        "net": "HV_N",
+        "v_min": 0.0,
+        "v_max": 0.18232,
+        "span_mv": 182.325,
+        "max_j_a_mm2": 217.625,
+        "max_via_a": 0.0,
+        "via_count": 6,
+        "p_copper_mw": 1823.246,
+        "p_via_mw": 0.0,
+        "series": []
+      }
+    ],
+    "thermal": {
+      "ambient_c": 25.0,
+      "t_max_c": 127.22,
+      "dt_rise_c": 102.22,
+      "hottest_xy_mm": [
+        15.0,
+        -80.4
+      ],
+      "heat_total_w": 5.3819,
+      "heat_by_kind_w": {
+        "copper": 5.3355,
+        "vias": 0.0463
+      },
+      "vrm_loss_w": 0.0,
+      "link_loss_w": 4.0,
+      "history": [
+        {
+          "iteration": 1,
+          "heat_w": 4.084171547607737,
+          "t_max": 100.978673241586,
+          "dt_max": 75.978673241586
+        },
+        {
+          "iteration": 2,
+          "heat_w": 5.076662524785368,
+          "t_max": 120.9043478691809,
+          "dt_max": 19.9256746275949
+        },
+        {
+          "iteration": 3,
+          "heat_w": 5.321245612285708,
+          "t_max": 125.95586806406106,
+          "dt_max": 5.051520194880169
+        },
+        {
+          "iteration": 4,
+          "heat_w": 5.381881716398087,
+          "t_max": 127.21870986125762,
+          "dt_max": 1.2628417971965575
+        }
+      ]
+    }
+  },
+  "ac_pdn": {
+    "3V3": {
+      "caps_used": [
+        "C3",
+        "C4",
+        "C9",
+        "C10",
+        "C11",
+        "C12"
+      ],
+      "missing_caps": [],
+      "plane_cap_pf": 4.19,
+      "warnings": [],
+      "bias_note": "Capacitors derated: 6 for DC bias at the voltages the last DC solve found across them; 6 at the low end of their 10 % manufacturing tolerance; 6 at the DC thermal co-simulation's temperatures (31.8 to 40.7 \u00b0C). They keep 83% to 89% of their capacitance",
+      "probes": [
+        {
+          "name": "U1_ESP32S3_3V3",
+          "passed": false,
+          "target_ohm": 0.6,
+          "target_hz": 50000000.0,
+          "worst_z_ohm": 2.55901,
+          "worst_f_hz": 46415888.3,
+          "z_10khz": 0.62736,
+          "z_100khz": 0.06366,
+          "z_1mhz": 0.0668,
+          "z_10mhz": 0.48109,
+          "z_50mhz": 2.74987,
+          "transient": {
+            "edge_l_h": 0.0,
+            "edge_v": 0.00997,
+            "load_line_ohm": 0.0,
+            "overshoot_v": 0.01087,
+            "spike_v": 0.00382,
+            "step_a": 0.25,
+            "t_overshoot_s": 4e-05,
+            "t_release_s": 4e-05,
+            "t_rise_s": 0.0,
+            "t_step_s": 0.0,
+            "t_undershoot_s": 1e-05,
+            "undershoot_v": 0.01086
+          }
+        },
+        {
+          "name": "U9_CH340C_3V3",
+          "passed": true,
+          "target_ohm": 1.5,
+          "target_hz": 20000000.0,
+          "worst_z_ohm": 1.1427,
+          "worst_f_hz": 3981071.7,
+          "z_10khz": 0.62943,
+          "z_100khz": 0.09544,
+          "z_1mhz": 0.07139,
+          "z_10mhz": 0.1913,
+          "z_50mhz": 1.38525,
+          "transient": {
+            "edge_l_h": 0.0,
+            "edge_v": 0.00393,
+            "load_line_ohm": 0.0,
+            "overshoot_v": 0.00393,
+            "spike_v": 0.00236,
+            "step_a": 0.05,
+            "t_overshoot_s": 0.0001,
+            "t_release_s": 0.0001,
+            "t_rise_s": 0.0,
+            "t_step_s": 0.0,
+            "t_undershoot_s": 0.0,
+            "undershoot_v": 0.00393
+          }
+        }
+      ]
+    },
+    "5V": {
+      "caps_used": [
+        "C1",
+        "C2"
+      ],
+      "missing_caps": [],
+      "plane_cap_pf": 2.48,
+      "warnings": [
+        "2 copper island(s) touch neither the rail's parts nor its ground and were left out"
+      ],
+      "bias_note": "Capacitors derated: 2 for DC bias at the voltages the last DC solve found across them; 2 at the low end of their 10 % manufacturing tolerance; 2 at the DC thermal co-simulation's temperatures (38.5 to 38.7 \u00b0C). They keep 80% to 88% of their capacitance",
+      "probes": [
+        {
+          "name": "U3_Input_5V",
+          "passed": false,
+          "target_ohm": 0.5,
+          "target_hz": 20000000.0,
+          "worst_z_ohm": 1.64012,
+          "worst_f_hz": 19952623.1,
+          "z_10khz": 1.97475,
+          "z_100khz": 0.18945,
+          "z_1mhz": 0.09728,
+          "z_10mhz": 0.67132,
+          "transient": {
+            "edge_v": 0.04775,
+            "load_line_ohm": 0.0,
+            "overshoot_v": 0.07749,
+            "step_a": 0.25,
+            "t_overshoot_s": 9e-05,
+            "t_release_s": 9e-05,
+            "t_rise_s": 0.0,
+            "t_step_s": 1e-05,
+            "t_undershoot_s": 2e-05,
+            "undershoot_v": 0.0775
+          }
+        },
+        {
+          "name": "K1_Coil_5V",
+          "passed": false,
+          "target_ohm": 1.5,
+          "target_hz": 10000000.0,
+          "worst_z_ohm": 3.25873,
+          "worst_f_hz": 10000000.0,
+          "z_10khz": 1.97303,
+          "z_100khz": 0.17376,
+          "z_1mhz": 0.32798,
+          "z_10mhz": 3.25873,
+          "transient": {
+            "edge_v": 0.01202,
+            "load_line_ohm": 0.0,
+            "overshoot_v": 0.02378,
+            "step_a": 0.08,
+            "t_overshoot_s": 9e-05,
+            "t_release_s": 8e-05,
+            "t_rise_s": 0.0,
+            "t_step_s": 1e-05,
+            "t_undershoot_s": 2e-05,
+            "undershoot_v": 0.02378
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+* SmartOutlet_v2 - Sim 01: Relay Driver (PC817 + S8050 + G5LE-14 5VDC + 1N4148 Flyback)
+* Matches Sheet 4 (RELAY_3CH): R_OP=1k, R_B=1k, R_PD=10k, R_LD=330, R_coil=63, L_coil=60mH
+
+.model D1N4148 D(IS=2.52n RS=0.568 N=1.752 BV=100 IBV=100u CJO=4p TT=6n)
+.model DLED_IR D(IS=1e-18 N=1.5 RS=2)
+.model DLED_RED D(IS=1e-22 N=1.8 RS=5)
+.model QS8050 NPN(IS=1e-13 BF=220 VAF=80 IKF=0.5 RB=10 RC=0.5 RE=0.2 CJE=25p CJC=10p TF=0.5n)
+
+* Power rails
+V5V vcc5 0 DC 5.0
+* MCU GPIO 3.3V control pulse: ON from 2ms to 15ms, then OFF (check flyback spike at 15ms!)
+VCTRL ctrl 0 PULSE(0 3.3 2m 1u 1u 13m 30m)
+
+* Optocoupler PC817 input side (R_OP = 1k, IR LED)
+R_OP ctrl op_an 1k
+V_SENSE_LED op_an op_an_i DC 0
+D_OPTO op_an_i 0 DLED_IR
+
+* Optocoupler output transistor modeled with conservative worst-case CTR = 50% (0.5)
+* Phototransistor current source clamped cleanly to Vce >= 0.2V
+B_OPTO vcc5 op_em I = 0.5 * I(V_SENSE_LED) * (0.5 * (1 + tanh((V(vcc5, op_em) - 0.25) / 0.05)))
+
+* Base drive + pull-down (R_B = 1k, R_PD = 10k)
+R_B op_em q_b 1k
+R_PD q_b 0 10k
+
+* NPN Driver Q1 (S8050)
+Q1 coil_n q_b 0 QS8050
+
+* Relay Coil G5LE-14 5VDC (63 ohm, ~60mH) + Flyback Diode D1 (1N4148)
+R_COIL vcc5 coil_mid 63
+L_COIL coil_mid coil_n 60m IC=0
+D1 coil_n vcc5 D1N4148
+
+* Status LED (R_LD = 330, Red LED)
+R_LD vcc5 led_a 330
+D_LED led_a coil_n DLED_RED
+
+.tran 10u 25m UIC
+
+.control
+set filetype=ascii
+run
+wrdata D:\GitHub\Smart_Power_Outlet\hardware\version_2\sim\01_relay_driver.dat v(ctrl) v(q_b) v(coil_n) i(V_SENSE_LED) i(L_COIL)
+meas tran vcoil_on_min MIN v(coil_n) FROM=8m TO=14.5m
+meas tran icoil_on_max MAX i(L_COIL) FROM=8m TO=14.5m
+meas tran iled_on      FIND i(V_SENSE_LED) AT=10m
+meas tran vq_spike_max MAX v(coil_n) FROM=14.9m TO=18m
+meas tran vbe_idle     FIND v(q_b) AT=1m
+meas tran icoil_idle   FIND i(L_COIL) AT=1m
+quit
+.endc
+.end

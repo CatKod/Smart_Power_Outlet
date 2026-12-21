@@ -1,0 +1,62 @@
+* SmartOutlet_v2 - Sim 03: Power Tree (HLK-5M05 + USB-C D9 OR-ing + AMS1117-3.3 + Load Step)
+* Matches Sheet 2 (POWER_SUPPLY) & Sheet 5 (MCU decoupling)
+
+.model D1N5819 D(IS=22u N=1.08 RS=0.045 BV=40 CJO=110p)
+
+* Case A: Normal AC operation (HLK-5M05 = 5.0V, R_src = 80m ohm)
+V_HLK hlk_int 0 DC 5.0
+R_HLK hlk_int v5v 0.08
+
+* USB-C VBUS unplugged in Case A (0V) -> D9 blocks reverse current
+V_USB usb_vbus 0 DC 0.0
+D9 usb_vbus v5v D1N5819
+
+* +5V decoupling (C1=10uF 1206 ESR=20m, C2=100nF 1206 ESR=50m)
+C1 v5v c1_e 10u IC=5.0
+R_ESR1 c1_e 0 0.02
+C2 v5v c2_e 100n IC=5.0
+R_ESR2 c2_e 0 0.05
+
+* 3x Relay coil load step on +5V: 0 -> 240mA at t=5ms
+I_RLY v5v 0 PULSE(0.02 0.26 5m 10u 10u 10m 25m)
+
+* AMS1117-3.3 behavioral LDO (Vref=3.3V, R_out=0.05 ohm, V_drop=1.15V, I_max=0.8A)
+* Current drawn from v5v equals load current + 5mA quiescent
+B_LDO_V ldo_int 0 V = min(3.3, max(0, V(v5v) - 1.15))
+R_LDO_OUT ldo_int v3v3 0.05
+V_LDO_SENSE v3v3 v3v3_bus DC 0
+B_LDO_IN v5v 0 I = max(0, I(V_LDO_SENSE)) + 0.005
+
+* +3V3 decoupling (C3=10uF, C4=100nF, C11=10uF, C12=100nF, C9=100nF, C10=100nF)
+C3 v3v3_bus c3_e 10u IC=3.3
+R_ESR3 c3_e 0 0.02
+C11 v3v3_bus c11_e 10u IC=3.3
+R_ESR11 c11_e 0 0.02
+C4 v3v3_bus 0 400n IC=3.3
+
+* ESP32-S3 WiFi TX burst load step on +3V3: 50mA -> 250mA at t=2ms (10us edge)
+I_ESP v3v3_bus 0 PULSE(0.05 0.25 2m 10u 10u 8m 20m)
+
+* Separate Branch B: USB-C ONLY mode (220VAC OFF, USB=5.0V through D9 -> AMS1117-3.3 @ 250mA)
+V_USB_B usb_b 0 DC 5.0
+R_USB_B usb_b usb_b_d 0.15
+D9_B usb_b_d v5v_b D1N5819
+B_LDO_B ldo_b_int 0 V = min(3.3, max(0, V(v5v_b) - 1.15))
+R_LDO_B ldo_b_int v3v3_b 0.05
+I_ESP_B v3v3_b 0 DC 0.25
+B_LDO_B_IN v5v_b 0 I = 0.255
+
+.tran 5u 15m UIC
+
+.control
+set filetype=ascii
+run
+wrdata D:\GitHub\Smart_Power_Outlet\hardware\version_2\sim\03_power_tree.dat v(v5v) v(v3v3_bus) v(v5v_b) v(v3v3_b)
+meas tran v5v_min       MIN v(v5v) FROM=1m TO=14m
+meas tran v3v3_min      MIN v(v3v3_bus) FROM=1m TO=14m
+meas tran v3v3_steady   FIND v(v3v3_bus) AT=6m
+meas tran v5v_usb_only  FIND v(v5v_b) AT=6m
+meas tran v3v3_usb_only FIND v(v3v3_b) AT=6m
+quit
+.endc
+.end
