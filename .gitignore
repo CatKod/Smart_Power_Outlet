@@ -238,3 +238,52 @@ coverage.xml
 # --- File tạm của Word/Excel (~$doc.docx) --------------------------------------
 ~$*
 .~lock.*
+
+# --- EasyEDA Pro & easyeda-agent artifacts / backups ---------------------------
+.easyeda/
+*.enet
+*_backup/
+SmartOutlet_v2_backup/
+*.lck
+
+# --- PCB Autorouting (FreeRouting) & intermediate DRC/probe JSON dumps ---------
+*.dsn
+*.ses
+*.rules
+hardware/**/route/drc_*.json
+hardware/**/route/pcb1_*.json
+hardware/**/route/pcb_check_*.json
+hardware/**/route/export_dsn_*.json
+hardware/**/route/snap_*.json
+hardware/**/route/plan_*.json
+hardware/**/route/plan_*.svg
+hardware/**/route/req_*.json
+hardware/**/scripts/drc_*.json
+hardware/**/scripts/sch_targets.json
+hardware/**/scripts/sch_update_result.json
+hardware/**/scripts/probe_results.json
+hardware/**/scripts/pcb_new_parts.json
+hardware/**/scripts/neighbors_hv.json
+hardware/**/scripts/last17.json
+hardware/**/scripts/tmp_q.js
+hardware/**/scripts/vn_links_resolved.json
+hardware/**/scripts/vn_prices_*.json
+hardware/**/scripts/gsheets_batch.json
+
+# --- KiPI FEM / Ngspice large simulation dumps & caches ------------------------
+*.npz
+*.raw
+hardware/**/kipi/*_report.html
+hardware/**/kipi/step_tmp.json
+hardware/**/kipi/pcb_full.json
+hardware/**/kipi/drc_*.json
+hardware/**/kipi/out_*.json
+hardware/**/kipi/render_*.json
+hardware/**/kipi/tmp_*.json
+
+# --- Large EasyEDA 3D PCB STEP (>20MB) & CAD build temp ------------------------
+hardware/**/fab/*_3D.step
+*.step.tmp
+*.stl.tmp
+hardware/**/enclosure/_tmp/
+
