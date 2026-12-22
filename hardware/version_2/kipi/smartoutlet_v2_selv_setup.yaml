@@ -1,0 +1,520 @@
+vrms:
+- name: PS1_5V
+  output:
+    ref: PS1
+    net: +5V
+    pins:
+    - '4'
+  voltage: 5.0
+  kind: source
+  efficiency: 0.9
+  quiescent_a: 0.0
+  input: null
+  sense: null
+  ground:
+    ref: PS1
+    net: GND
+    pins:
+    - '3'
+  input_ground: null
+  ground_sense: null
+  phases: []
+  current_limit_a: 1.0
+  dropout_v: 0.0
+  vin_min: null
+  vin_max: null
+  vin_pct: false
+  vin_dv: false
+  acc_min: null
+  acc_max: null
+  acc_pct: true
+  acc_dv: false
+  load_line_mohm: 0.0
+  bandwidth_khz: 50.0
+  mesh_sense: false
+  sense_points: []
+- name: U3_3V3
+  output:
+    ref: U3
+    net: +3V3
+    pins:
+    - '2'
+    - '4'
+  voltage: 3.3
+  kind: ldo
+  efficiency: 0.9
+  quiescent_a: 0.005
+  input:
+    ref: U3
+    net: +5V
+    pins:
+    - '3'
+  sense: null
+  ground:
+    ref: U3
+    net: GND
+    pins:
+    - '1'
+  input_ground: null
+  ground_sense: null
+  phases: []
+  current_limit_a: 0.8
+  dropout_v: 1.1
+  vin_min: null
+  vin_max: null
+  vin_pct: false
+  vin_dv: false
+  acc_min: null
+  acc_max: null
+  acc_pct: true
+  acc_dv: false
+  load_line_mohm: 0.0
+  bandwidth_khz: 100.0
+  mesh_sense: false
+  sense_points: []
+loads:
+- name: K1_Coil
+  supply:
+    ref: K1
+    net: +5V
+    pins:
+    - '5'
+  current: 0.076
+  ground:
+    ref: Q1
+    net: GND
+    pins:
+    - '2'
+  tol_min: -10.0
+  tol_max: 10.0
+  tol_pct: true
+  tol_dv: false
+  dc_tol_min: null
+  dc_tol_max: null
+  dc_tol_pct: true
+  dc_tol_dv: false
+  ac_tol_min: null
+  ac_tol_max: null
+  ac_tol_pct: true
+  ac_tol_dv: false
+  groups: []
+  sources: false
+- name: K2_Coil
+  supply:
+    ref: K2
+    net: +5V
+    pins:
+    - '5'
+  current: 0.076
+  ground:
+    ref: Q2
+    net: GND
+    pins:
+    - '2'
+  tol_min: -10.0
+  tol_max: 10.0
+  tol_pct: true
+  tol_dv: false
+  dc_tol_min: null
+  dc_tol_max: null
+  dc_tol_pct: true
+  dc_tol_dv: false
+  ac_tol_min: null
+  ac_tol_max: null
+  ac_tol_pct: true
+  ac_tol_dv: false
+  groups: []
+  sources: false
+- name: K3_Coil
+  supply:
+    ref: K3
+    net: +5V
+    pins:
+    - '5'
+  current: 0.076
+  ground:
+    ref: Q3
+    net: GND
+    pins:
+    - '2'
+  tol_min: -10.0
+  tol_max: 10.0
+  tol_pct: true
+  tol_dv: false
+  dc_tol_min: null
+  dc_tol_max: null
+  dc_tol_pct: true
+  dc_tol_dv: false
+  ac_tol_min: null
+  ac_tol_max: null
+  ac_tol_pct: true
+  ac_tol_dv: false
+  groups: []
+  sources: false
+- name: CN1B_PZEM
+  supply:
+    ref: CN1B
+    net: +5V
+    pins:
+    - '1'
+  current: 0.025
+  ground:
+    ref: CN1B
+    net: GND
+    pins:
+    - '2'
+  tol_min: -5.0
+  tol_max: 5.0
+  tol_pct: true
+  tol_dv: false
+  dc_tol_min: null
+  dc_tol_max: null
+  dc_tol_pct: true
+  dc_tol_dv: false
+  ac_tol_min: null
+  ac_tol_max: null
+  ac_tol_pct: true
+  ac_tol_dv: false
+  groups: []
+  sources: false
+- name: U1_ESP32S3
+  supply:
+    ref: U1
+    net: +3V3
+    pins:
+    - '2'
+  current: 0.25
+  ground:
+    ref: U1
+    net: GND
+    pins:
+    - '1'
+    - '40'
+    - '41'
+  tol_min: -9.0
+  tol_max: 9.0
+  tol_pct: true
+  tol_dv: false
+  dc_tol_min: null
+  dc_tol_max: null
+  dc_tol_pct: true
+  dc_tol_dv: false
+  ac_tol_min: null
+  ac_tol_max: null
+  ac_tol_pct: true
+  ac_tol_dv: false
+  groups: []
+  sources: false
+- name: U9_CH340C
+  supply:
+    ref: U9
+    net: +3V3
+    pins:
+    - '16'
+    - '4'
+  current: 0.015
+  ground:
+    ref: U9
+    net: GND
+    pins:
+    - '1'
+  tol_min: -5.0
+  tol_max: 5.0
+  tol_pct: true
+  tol_dv: false
+  dc_tol_min: null
+  dc_tol_max: null
+  dc_tol_pct: true
+  dc_tol_dv: false
+  ac_tol_min: null
+  ac_tol_max: null
+  ac_tol_pct: true
+  ac_tol_dv: false
+  groups: []
+  sources: false
+- name: J_I2C_Ext
+  supply:
+    ref: J_I2C
+    net: +3V3
+    pins:
+    - '1'
+  current: 0.02
+  ground:
+    ref: J_I2C
+    net: GND
+    pins:
+    - '2'
+  tol_min: -5.0
+  tol_max: 5.0
+  tol_pct: true
+  tol_dv: false
+  dc_tol_min: null
+  dc_tol_max: null
+  dc_tol_pct: true
+  dc_tol_dv: false
+  ac_tol_min: null
+  ac_tol_max: null
+  ac_tol_pct: true
+  ac_tol_dv: false
+  groups: []
+  sources: false
+- name: J_EXP_Ext
+  supply:
+    ref: J_EXP_3V3
+    net: +3V3
+    pins:
+    - '1'
+  current: 0.03
+  ground:
+    ref: J_EXP_GND
+    net: GND
+    pins:
+    - '1'
+  tol_min: -5.0
+  tol_max: 5.0
+  tol_pct: true
+  tol_dv: false
+  dc_tol_min: null
+  dc_tol_max: null
+  dc_tol_pct: true
+  dc_tol_dv: false
+  ac_tol_min: null
+  ac_tol_max: null
+  ac_tol_pct: true
+  ac_tol_dv: false
+  groups: []
+  sources: false
+links: []
+settings:
+  max_edge_mm: 1.0
+  min_angle_deg: 28.0
+  simplify_mm: 0.003
+  circle_quad_segs: 4
+  min_edge_mm: 0.02
+  grading: 0.2
+  via_rules:
+  - kind: micro
+    plating_mm: 0.012
+    drill_min_mm: 0.0
+    drill_max_mm: null
+    fill: nonconductive
+    fill_rho_ohm_mm: null
+  - kind: buried
+    plating_mm: 0.013
+    drill_min_mm: 0.0
+    drill_max_mm: null
+    fill: nonconductive
+    fill_rho_ohm_mm: null
+  - kind: blind
+    plating_mm: 0.02
+    drill_min_mm: 0.0
+    drill_max_mm: null
+    fill: nonconductive
+    fill_rho_ohm_mm: null
+  - kind: blind_buried
+    plating_mm: 0.02
+    drill_min_mm: 0.0
+    drill_max_mm: null
+    fill: nonconductive
+    fill_rho_ohm_mm: null
+  - kind: through
+    plating_mm: 0.02
+    drill_min_mm: 0.0
+    drill_max_mm: null
+    fill: nonconductive
+    fill_rho_ohm_mm: null
+  - kind: pth
+    plating_mm: 0.02
+    drill_min_mm: 0.0
+    drill_max_mm: null
+    fill: nonconductive
+    fill_rho_ohm_mm: null
+  - kind: any
+    plating_mm: 0.02
+    drill_min_mm: 0.0
+    drill_max_mm: null
+    fill: nonconductive
+    fill_rho_ohm_mm: null
+  rho_ohm_mm: 1.724e-05
+  tcr_per_c: 0.00393
+  rho_by_layer: {}
+  tcr_by_layer: {}
+  conductor_by_layer: {}
+  tol: 1.0e-10
+  max_iter: 2000
+  large_pads_as_copper: false
+  large_pad_mm2: 10.0
+  pad_contact_share: 0.25
+via_current_limit_a: 0.5
+thermal:
+  enabled: true
+  ambient_c: 25.0
+  iterations: 4
+  airflow_m_s: 0.0
+  grid_mm: 1.2
+  component_heat: true
+  max_temp_c: 85.0
+  max_rise_c: 40.0
+  edges: []
+html_report: false
+report_format: html
+nets: null
+excluded_nets: []
+stackup: null
+caps:
+- name: 100nF_1206_X7R_50V
+  capacitance_f: 1.0e-07
+  esl_h: 1.0e-09
+  esr_ohm: 0.035
+  refs:
+  - C1
+  - C3
+  - C9
+  - C12
+  rated_v: 50.0
+  kept_at_rated_pct: 65.0
+  dielectric: X7R
+  aging_pct_per_decade: 0.0
+  mfg_tolerance_pct: 10.0
+  spice: null
+- name: 10uF_1206_X5R_25V
+  capacitance_f: 1.0e-05
+  esl_h: 1.2e-09
+  esr_ohm: 0.015
+  refs:
+  - C2
+  - C4
+  - C10
+  - C11
+  rated_v: 25.0
+  kept_at_rated_pct: 45.0
+  dielectric: X5R
+  aging_pct_per_decade: 0.0
+  mfg_tolerance_pct: 10.0
+  spice: null
+probes:
+- name: U1_ESP32S3_3V3
+  rail:
+    ref: U1
+    net: +3V3
+    pins:
+    - '2'
+  ground:
+    ref: U1
+    net: GND
+    pins:
+    - '1'
+    - '40'
+    - '41'
+  target_ohm: 0.6
+  target_hz: 50000000.0
+  target_custom: false
+  target_points: []
+  step_a: 0.25
+  slew_a_per_us: 0.5
+  package: ''
+  die_port: 0
+- name: U9_CH340C_3V3
+  rail:
+    ref: U9
+    net: +3V3
+    pins:
+    - '16'
+    - '4'
+  ground:
+    ref: U9
+    net: GND
+    pins:
+    - '1'
+  target_ohm: 1.5
+  target_hz: 20000000.0
+  target_custom: false
+  target_points: []
+  step_a: 0.05
+  slew_a_per_us: 0.2
+  package: ''
+  die_port: 0
+- name: U3_Input_5V
+  rail:
+    ref: U3
+    net: +5V
+    pins:
+    - '3'
+  ground:
+    ref: U3
+    net: GND
+    pins:
+    - '1'
+  target_ohm: 0.5
+  target_hz: 20000000.0
+  target_custom: false
+  target_points: []
+  step_a: 0.25
+  slew_a_per_us: 0.1
+  package: ''
+  die_port: 0
+- name: K1_Coil_5V
+  rail:
+    ref: K1
+    net: +5V
+    pins:
+    - '5'
+  ground:
+    ref: Q1
+    net: GND
+    pins:
+    - '2'
+  target_ohm: 1.5
+  target_hz: 10000000.0
+  target_custom: false
+  target_points: []
+  step_a: 0.08
+  slew_a_per_us: 0.05
+  package: ''
+  die_port: 0
+packages: []
+ac:
+  f_start_hz: 1000.0
+  f_stop_hz: 100000000.0
+  points_per_decade: 30
+  field_points_per_decade: 6
+  max_edge_mm: 2.5
+  grading: 0.3
+  min_edge_mm: 0.03
+  grade_near_rail_only: true
+  coarsen_far: true
+  far_max_edge_mm: 5.0
+  loss_tangent: 0.02
+  default_er: 4.3
+  rail: ''
+  ground: ''
+  html_report: false
+  report_format: html
+  dc_bias: true
+  mfg_tolerance: true
+  aging: false
+  aging_hours: 87600.0
+  temperature: thermal
+  temperature_c: 25.0
+aggressors: []
+victims: []
+noise:
+  aggressor: ''
+  f_max_hz: null
+  max_harmonics: 4000
+  periods_shown: 2
+  dead_time_ns: 20.0
+  segment_mm: 0.5
+  window_mm: 3.0
+  board_model: true
+  field_per_decade: 10
+  victims: all
+  scan: false
+  scan_radius_mm: 10.0
+  scan_top_n: 10
+  scan_preset: hiz
+  scan_driver_ohm: 33.0
+  scan_logic_v: 3.3
+  html_report: false
+  report_format: html
+format_version: 2

@@ -1,0 +1,179 @@
+{
+  "availability": {
+    "components": "available",
+    "copper": "not-requested",
+    "footprintNonPadPrimitives": "unsupported",
+    "layers": "available",
+    "outline": "unknown",
+    "routedLines": "available",
+    "rules": "available",
+    "silk": "available"
+  },
+  "bytes": 538440,
+  "capture": {
+    "windowId": "a85b1c1c-8717-4195-b6c7-ab51c20a39e4",
+    "projectUuid": "88582d3f2b59e0a5d735f85a4be1388ff267a195847b254af5676983f72d16f0",
+    "projectName": "SmartOutlet_v2",
+    "documentUuid": "4a4f36dcaad0929a",
+    "documentType": "pcb",
+    "tabId": "4a4f36dcaad0929a@88582d3f2b59e0a5d735f85a4be1388ff267a195847b254af5676983f72d16f0",
+    "startedAt": "2026-12-21T01:28:54.9067051Z",
+    "completedAt": "2026-12-21T01:28:55.2113803Z",
+    "consistency": "sequential-response-boundaries",
+    "identityVerified": true,
+    "requests": [
+      {
+        "action": "pcb.components.list",
+        "requestId": "req_73",
+        "windowId": "a85b1c1c-8717-4195-b6c7-ab51c20a39e4",
+        "startedAt": "2026-12-21T01:28:54.9067051Z",
+        "completedAt": "2026-12-21T01:28:54.9970872Z",
+        "responseCreatedAt": "2026-12-21T01:28:54.9728377Z",
+        "resultSha256": "4862f0556b0aef8d5b949ae263cca6c8759c26980903e004369591f19d832005",
+        "context": {
+          "projectUuid": "88582d3f2b59e0a5d735f85a4be1388ff267a195847b254af5676983f72d16f0",
+          "projectName": "SmartOutlet_v2",
+          "documentUuid": "4a4f36dcaad0929a",
+          "documentType": "pcb",
+          "tabId": "4a4f36dcaad0929a@88582d3f2b59e0a5d735f85a4be1388ff267a195847b254af5676983f72d16f0"
+        },
+        "sequence": {
+          "Known": true,
+          "Seq": 40,
+          "SeqAbandoned": 0,
+          "Unordered": false,
+          "AbandonedIDs": null
+        },
+        "status": "available"
+      },
+      {
+        "action": "pcb.outline.get",
+        "requestId": "req_74",
+        "windowId": "a85b1c1c-8717-4195-b6c7-ab51c20a39e4",
+        "startedAt": "2026-12-21T01:28:55.0009184Z",
+        "completedAt": "2026-12-21T01:28:55.0092922Z",
+        "responseCreatedAt": "2026-12-21T01:28:55.0087661Z",
+        "resultSha256": "a26839ba69eb2a6baa0ebe1e126d00bb7e1df6fe0691581e21e8a2479f1fe8e9",
+        "context": {
+          "projectUuid": "88582d3f2b59e0a5d735f85a4be1388ff267a195847b254af5676983f72d16f0",
+          "projectName": "SmartOutlet_v2",
+          "documentUuid": "4a4f36dcaad0929a",
+          "documentType": "pcb",
+          "tabId": "4a4f36dcaad0929a@88582d3f2b59e0a5d735f85a4be1388ff267a195847b254af5676983f72d16f0"
+        },
+        "sequence": {
+          "Known": true,
+          "Seq": 41,
+          "SeqAbandoned": 0,
+          "Unordered": false,
+          "AbandonedIDs": null
+        },
+        "status": "available"
+      },
+      {
+        "action": "pcb.line.list",
+        "requestId": "req_75",
+        "windowId": "a85b1c1c-8717-4195-b6c7-ab51c20a39e4",
+        "startedAt": "2026-12-21T01:28:55.0092922Z",
+        "completedAt": "2026-12-21T01:28:55.0188173Z",
+        "responseCreatedAt": "2026-12-21T01:28:55.0182936Z",
+        "resultSha256": "9e0f51ac4b0e3ed920e12322abf683483aaee1591a0ea7d7d337ca5fc45e6b15",
+        "context": {
+          "projectUuid": "88582d3f2b59e0a5d735f85a4be1388ff267a195847b254af5676983f72d16f0",
+          "projectName": "SmartOutlet_v2",
+          "documentUuid": "4a4f36dcaad0929a",
+          "documentType": "pcb",
+          "tabId": "4a4f36dcaad0929a@88582d3f2b59e0a5d735f85a4be1388ff267a195847b254af5676983f72d16f0"
+        },
+        "sequence": {
+          "Known": true,
+          "Seq": 42,
+          "SeqAbandoned": 0,
+          "Unordered": false,
+          "AbandonedIDs": null
+        },
+        "status": "available"
+      },
+      {
+        "action": "pcb.silk.list",
+        "requestId": "req_76",
+        "windowId": "a85b1c1c-8717-4195-b6c7-ab51c20a39e4",
+        "startedAt": "2026-12-21T01:28:55.0188173Z",
+        "completedAt": "2026-12-21T01:28:55.1053341Z",
+        "responseCreatedAt": "2026-12-21T01:28:55.0915767Z",
+        "resultSha256": "6b63c110b566f5a723a315ac5c349f0920b4d84bfb6c45a0f1a114456cf7fcfc",
+        "context": {
+          "projectUuid": "88582d3f2b59e0a5d735f85a4be1388ff267a195847b254af5676983f72d16f0",
+          "projectName": "SmartOutlet_v2",
+          "documentUuid": "4a4f36dcaad0929a",
+          "documentType": "pcb",
+          "tabId": "4a4f36dcaad0929a@88582d3f2b59e0a5d735f85a4be1388ff267a195847b254af5676983f72d16f0"
+        },
+        "sequence": {
+          "Known": true,
+          "Seq": 43,
+          "SeqAbandoned": 0,
+          "Unordered": false,
+          "AbandonedIDs": null
+        },
+        "status": "available"
+      },
+      {
+        "action": "pcb.drc.rules",
+        "requestId": "req_77",
+        "windowId": "a85b1c1c-8717-4195-b6c7-ab51c20a39e4",
+        "startedAt": "2026-12-21T01:28:55.1071416Z",
+        "completedAt": "2026-12-21T01:28:55.118546Z",
+        "responseCreatedAt": "2026-12-21T01:28:55.1169704Z",
+        "resultSha256": "dbc085c8494d4e445af9d260128a36f285aa8cd789150774ccb5d6eb7946c02f",
+        "context": {
+          "projectUuid": "88582d3f2b59e0a5d735f85a4be1388ff267a195847b254af5676983f72d16f0",
+          "projectName": "SmartOutlet_v2",
+          "documentUuid": "4a4f36dcaad0929a",
+          "documentType": "pcb",
+          "tabId": "4a4f36dcaad0929a@88582d3f2b59e0a5d735f85a4be1388ff267a195847b254af5676983f72d16f0"
+        },
+        "sequence": {
+          "Known": true,
+          "Seq": 44,
+          "SeqAbandoned": 0,
+          "Unordered": false,
+          "AbandonedIDs": null
+        },
+        "status": "available"
+      },
+      {
+        "action": "pcb.layers.list",
+        "requestId": "req_78",
+        "windowId": "a85b1c1c-8717-4195-b6c7-ab51c20a39e4",
+        "startedAt": "2026-12-21T01:28:55.1190747Z",
+        "completedAt": "2026-12-21T01:28:55.2113803Z",
+        "responseCreatedAt": "2026-12-21T01:28:55.2060844Z",
+        "resultSha256": "53dbe45804076bb1dbb3b8ecf64bb79032874888cfd39a2bb8b88274d4565c36",
+        "context": {
+          "projectUuid": "88582d3f2b59e0a5d735f85a4be1388ff267a195847b254af5676983f72d16f0",
+          "projectName": "SmartOutlet_v2",
+          "documentUuid": "4a4f36dcaad0929a",
+          "documentType": "pcb",
+          "tabId": "4a4f36dcaad0929a@88582d3f2b59e0a5d735f85a4be1388ff267a195847b254af5676983f72d16f0"
+        },
+        "sequence": {
+          "Known": true,
+          "Seq": 45,
+          "SeqAbandoned": 0,
+          "Unordered": false,
+          "AbandonedIDs": null
+        },
+        "status": "available"
+      }
+    ]
+  },
+  "capturedAt": "2026-12-21T01:28:54.9067051Z",
+  "kind": "pcb-dump-file",
+  "partial": [
+    "no board outline drawn yet — edge/off-board dimensions skipped (draw one with `pcb outline-round` / `pcb outline-set`)"
+  ],
+  "sha256": "e827340ec1cbc6b3e88b64a97995522d8e8d4913ebb7693c71a50a0d45e135f6",
+  "snapshot": "pcb1_imported.json",
+  "version": 1
+}

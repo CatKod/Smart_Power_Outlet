@@ -1,0 +1,29 @@
+﻿STT,Designator,Quantity,Part (VN DIY),Footprint (VN DIY),Reference LCSC,Unit Price (VND),Shop,Purchase Link
+1,"C1,C3,C8,C11",4,Tụ gốm dán 1206 10uF 50V,C1206,C13585,3822,Thegioiic,https://www.thegioiic.com/tu-gom-1206-10uf-50v
+2,"C2,C4,C9,C10,C12,C13",6,Tụ gốm dán 1206 100nF (104) 50V,C1206,C24497,570,Thegioiic,https://www.thegioiic.com/tu-gom-1206-100nf-0-1uf-50v
+3,CN1B,1,Terminal Block Plug-in 4P 5.08mm (KF2EDG/DB2EV),CONN-TH_4P-P5.08,C430444,4979,Thegioiic,https://www.thegioiic.com/kf-5-08-4-v-terminal-block-plug-in-han-pcb-4-chan-thang-5-08mm-300v-15a
+4,"D1,D2,D3",3,Diode 1N4148 DO-35 (450mA 100V),DO-35 TH,C85057,250,Banlinhkien,https://banlinhkien.com/diode-1n4148-do35-450ma-100v-1n4148-dip-10c-p16520802.html
+5,D9,1,Diode Schottky SS14 / 1N5819 SMA (1A 40V),SMA (DO-214AC),C437199,342,Thegioiic,https://www.thegioiic.com/ss14-sma-diode-schottky-1a-1n5819
+6,F1,1,Đế cầu chì BLX-A 5x20mm + Cầu chì 10A/250V 5x20mm,TH_2P-BLX-A (P22.5mm),C22447836,2570,Thegioiic / Banlinhkien,https://www.thegioiic.com/cau-chi-ong-thuy-tinh-10a-5x20mm-toc-do-f
+7,"J1,J2,J3,J4",4,Domino cầu đấu KF301-3P 5.08mm (10A/300V),CONN-TH_3P-P5.08 (KF301-3P),C557652,2500,Banlinhkien,https://banlinhkien.com/con-3-kf3013p-5.08mm-xanh-la-p8232155.html
+8,J9,1,Header đực XH2.54-4P (dự phòng nạp UART0),XH2.54-4P,C18077874,400,Banlinhkien,https://banlinhkien.com/header-4p-xh2.544p-duc-thang-10-chiec-p22290875.html
+9,"J_EXP_3V3,J_EXP_GND,J_EXP_SIG",3,Hàng rào đực đơn 1x40P 2.54mm (cắt 3 đoạn 16P),HDR-TH_1x16P (2.54mm),C22465876,2052,Thegioiic,https://www.thegioiic.com/hang-rao-duc-don-2-54mm-40-chan-1-hang-cao-15mm-xuyen-lo
+10,J_I2C,1,Hàng rào đực đơn 1x4P 2.54mm (cắt từ 1x40P),HDR-TH_1x4P (2.54mm),C2691448,2052,Thegioiic,https://www.thegioiic.com/hang-rao-duc-don-2-54mm-40-chan-1-hang-cao-15mm-xuyen-lo
+11,"K1,K2,K3",3,Relay Omron G5LE-14-5VDC 10A 250VAC (5 chân),RELAY-TH_G5LE-14,C116963,35000,IC Đây Rồi,https://icdayroi.com/relay-g5le-14-5vdc-5-chan
+12,"LED_PWR,LED_R1,LED_R2,LED_R3",4,LED Đỏ dán SMD 1206,LED1206-RD,C125086,342,Thegioiic,https://www.thegioiic.com/led-do-1206-dan-smd-trong-suot
+13,PS1,1,Module nguồn AC-DC 220V -> 5V 5W Hi-Link HLK-5M05,PWRM-TH_HLK-5M05,C917669,80940,Thegioiic,https://www.thegioiic.com/hlk-5m05-chuyen-doi-ac-dc-220-5v-5w-hi-link
+14,"Q1,Q2,Q3,Q9,Q10",5,Transistor NPN S8050 TO-92 (E-B-C),TO-92-3 (P1.27mm TH),C2150,342,Thegioiic,https://www.thegioiic.com/s8050-d-transistor-npn-25v-1-5a-3-chan-to-92
+15,"Q_LV1,Q_LV2",2,"MOSFET N-ch 2N7000 TO-92 (60V 200mA, S-G-D)",TO-92-3 (P1.27mm TH),C3015220,1000,Banlinhkien,https://banlinhkien.com/2n7000-to92-5-chiec-p22995498.html
+16,"R3,R4,R5,R6,R_SCL,R_SDA",6,Điện trở dán 1206 4.7kΩ 1% 1/4W,R1206,C137262,176,Thegioiic,https://www.thegioiic.com/dien-tro-4-7-kohm-1206-1-
+17,"R7,R12,R13,R14,R_PD1,R_PD2,R_PD3",7,Điện trở dán 1206 10kΩ 1% 1/4W,R1206,C132649,114,Thegioiic,https://www.thegioiic.com/dien-tro-10-kohm-1206-1-
+18,"R8,R11",2,Điện trở dán 1206 22Ω 1% 1/4W,R1206,C114943,114,Thegioiic,https://www.thegioiic.com/dien-tro-22-ohm-1206-1-
+19,"R9,R10",2,Điện trở dán 1206 5.1kΩ 1% 1/4W,R1206,C163372,60,Banlinhkien,https://banlinhkien.com/tro-1206-1-5.1k-50c-p6651984.html
+20,RV1,1,"Varistor chống sét 14D471K (470V, Ø14mm)",RES-TH_P7.50,C1527439,2000,Banlinhkien,https://banlinhkien.com/varistor-14d471k-470v-p20973170.html
+21,"R_B1,R_B2,R_B3,R_OP1,R_OP2,R_OP3",6,Điện trở dán 1206 1kΩ 1% 1/4W,R1206,C131398,176,Thegioiic,https://www.thegioiic.com/dien-tro-1-kohm-1206-1-
+22,"R_LD1,R_LD2,R_LD3,R_PWR",4,Điện trở dán 1206 330Ω 1% 1/4W,R1206,C114944,114,Thegioiic,https://www.thegioiic.com/dien-tro-330-ohm-1206-1-
+23,"SW1,SW2",2,Nút nhấn dán 4 chân SMD 3x4mm cao 2.5mm,SW-SMD_3.9x3.0,C720477,855,Thegioiic,https://www.thegioiic.com/nut-nhan-3x4mm-cao-2-5mm-4-chan-smd
+24,TC1,1,Cổng USB Type-C cái 16P SMD (4 chốt xuyên lỗ),USB-C_16P SMD,C2927038,1000,Banlinhkien,https://banlinhkien.com/usb-3.1-typec-loai-cai-16p-han-dan-p15868099.html
+25,U1,1,Module ESP32-S3-WROOM-1-N16R8 (16MB Flash / 8MB PSRAM),WIRELM-SMD,C2913202,172000,Thegioiic,https://www.thegioiic.com/esp32-s3-wroom-1-n16r8-module-wifi-bluetooth-16mb-flash-8mb-psram-2-4ghz
+26,"U2,U4,U5",3,Opto cách ly PC817 DIP-4 (Sharp / PC817C),"DIP-4 TH (P2.54, LS7.62mm)",C385058,3500,Banlinhkien,https://banlinhkien.com/pc817-dip4-chinh-hang-sharp-p16840981.html
+27,U3,1,IC ổn áp tuyến tính AMS1117-3.3V 1A SOT-223,SOT-223-3,C2992570,2500,Banlinhkien,https://banlinhkien.com/ams11173.3v-sot223-p6651251.html
+28,U9,1,IC USB-UART CH340C SOP-16 (tích hợp thạch anh nội),SOP-16 (P1.27mm),C84681,14820,Thegioiic,https://www.thegioiic.com/ch340c-ic-usb-transceiver-2mbps-16-sop

@@ -1,0 +1,297 @@
+{
+  "board": {
+    "x0": 15,
+    "y0": 25,
+    "x1": 4739,
+    "y1": 3371,
+    "width": 4724,
+    "height": 3346
+  },
+  "units": "mil",
+  "placements": {
+    "J1": {
+      "x": 360,
+      "y": 3170,
+      "rot": 0,
+      "why": "MAINS - screw terminal 220VAC vào, góc dưới-trái, mở ra ngoài"
+    },
+    "J2": {
+      "x": 380,
+      "y": 215,
+      "rot": 180,
+      "why": "MAINS - screw terminal ra tải L/N/PE, góc trên-trái, mở ra ngoài"
+    },
+    "CN1A": {
+      "x": 210,
+      "y": 890,
+      "rot": 90,
+      "why": "MAINS - cấp tải AC_L/AC_N, cạnh trái, mở ra ngoài"
+    },
+    "F1": {
+      "x": 626,
+      "y": 2075,
+      "rot": 270,
+      "why": "MAINS - cầu chì bảo vệ quá dòng đầu vào AC_L, giữa J1 và PS1"
+    },
+    "RV1": {
+      "x": 478,
+      "y": 1302,
+      "rot": 180,
+      "why": "MAINS - varistor chống sét lan truyền L-N, sau cầu chì F1"
+    },
+    "PS1": {
+      "x": 1522,
+      "y": 1156,
+      "rot": 0,
+      "why": "MAINS/SELV - module nguồn AC-DC HLK-PM01, AC bên trái, DC bên phải"
+    },
+    "K1": {
+      "x": 1233,
+      "y": 388,
+      "rot": 180,
+      "why": "MAINS/SELV - relay đóng cắt tải L_OUT, tiếp điểm AC trái, cuộn coil phải"
+    },
+    "D1": {
+      "x": 2167,
+      "y": 459,
+      "rot": 90,
+      "why": "SELV - flyback diode bảo vệ cuộn K1, đối diện coil K1, anode +5V"
+    },
+    "Q1": {
+      "x": 2298,
+      "y": 107,
+      "rot": 90,
+      "why": "SELV - BJT S8050 kéo cuộn K1 xuống GND, cạnh cuộn K1"
+    },
+    "R2": {
+      "x": 2438,
+      "y": 846,
+      "rot": 270,
+      "why": "SELV - trở 1k nối opto U2 EM sang cực B Q1"
+    },
+    "R15": {
+      "x": 3230,
+      "y": 512,
+      "rot": 90,
+      "why": "SELV - trở pull-down 10k cực B Q1 chống kích bừa"
+    },
+    "U2": {
+      "x": 2491,
+      "y": 524,
+      "rot": 90,
+      "why": "SELV - opto PC817 ranh giới cách ly điều khiển relay"
+    },
+    "R1": {
+      "x": 2696,
+      "y": 842,
+      "rot": 90,
+      "why": "SELV - trở hạn dòng 1k từ RELAY_CTRL vào AN opto U2"
+    },
+    "U3": {
+      "x": 2376,
+      "y": 2071,
+      "rot": 0,
+      "why": "SELV - LDO AMS1117-3.3 hạ áp 5V sang 3.3V cấp MCU"
+    },
+    "C1": {
+      "x": 1921,
+      "y": 2688,
+      "rot": 270,
+      "why": "SELV - tụ 10uF lọc nguồn +5V ngõ ra PS1 và vào U3"
+    },
+    "C2": {
+      "x": 1652,
+      "y": 2384,
+      "rot": 270,
+      "why": "SELV - tụ 10uF lọc nguồn +5V ngõ vào LDO U3"
+    },
+    "C4": {
+      "x": 2523,
+      "y": 2441,
+      "rot": 270,
+      "why": "SELV - tụ 10uF lọc nguồn ra +3V3 của LDO U3"
+    },
+    "C3": {
+      "x": 3487,
+      "y": 2050,
+      "rot": 90,
+      "why": "SELV - tụ 100nF lọc cao tần đường nguồn +3V3"
+    },
+    "CN1B": {
+      "x": 1835,
+      "y": 2910,
+      "rot": 180,
+      "why": "SELV - header 4P nối PZEM-004T, mép dưới, mở ra ngoài"
+    },
+    "Q2": {
+      "x": 3262,
+      "y": 1450,
+      "rot": 0,
+      "why": "SELV - MOSFET BSS138 level-shift UART_TX (3V3->5V)"
+    },
+    "Q3": {
+      "x": 2907,
+      "y": 1475,
+      "rot": 180,
+      "why": "SELV - MOSFET BSS138 level-shift PZEM_TX (5V->3V3)"
+    },
+    "R3": {
+      "x": 3573,
+      "y": 1769,
+      "rot": 270,
+      "why": "SELV - trở pull-up 4.7k nhánh 3.3V UART_TX Q2"
+    },
+    "R4": {
+      "x": 3011,
+      "y": 1701,
+      "rot": 90,
+      "why": "SELV - trở pull-up 4.7k nhánh 5V PZEM_RX Q2"
+    },
+    "R5": {
+      "x": 3522,
+      "y": 2226,
+      "rot": 180,
+      "why": "SELV - trở pull-up 4.7k nhánh 3.3V UART_RX Q3"
+    },
+    "R6": {
+      "x": 2370,
+      "y": 1504,
+      "rot": 180,
+      "why": "SELV - trở pull-up 4.7k nhánh 5V PZEM_TX Q3"
+    },
+    "TC1": {
+      "x": 3173,
+      "y": 250,
+      "rot": 0,
+      "why": "SELV - cổng USB-C 16P mép trên, vỏ thò ra ngoài board"
+    },
+    "C8": {
+      "x": 2501,
+      "y": 174,
+      "rot": 270,
+      "why": "SELV - tụ 10uF lọc nguồn ngõ vào USB_VBUS gần TC1"
+    },
+    "D9": {
+      "x": 2798,
+      "y": 268,
+      "rot": 90,
+      "why": "SELV - diode Schottky 1N5819 diode-OR USB_VBUS -> +5V"
+    },
+    "R8": {
+      "x": 2648,
+      "y": 208,
+      "rot": 270,
+      "why": "SELV - trở nối tiếp 22R bảo vệ đường USB_DP cạnh TC1"
+    },
+    "R11": {
+      "x": 2911,
+      "y": 731,
+      "rot": 0,
+      "why": "SELV - trở nối tiếp 22R bảo vệ đường USB_DN cạnh TC1"
+    },
+    "R9": {
+      "x": 3309,
+      "y": 705,
+      "rot": 270,
+      "why": "SELV - trở pull-down 5.1k kênh CC1 USB-C UFP"
+    },
+    "R10": {
+      "x": 3609,
+      "y": 168,
+      "rot": 180,
+      "why": "SELV - trở pull-down 5.1k kênh CC2 USB-C UFP"
+    },
+    "U9": {
+      "x": 3099,
+      "y": 1022,
+      "rot": 0,
+      "why": "SELV - IC nạp USB-UART CH340C gần cổng TC1"
+    },
+    "C9": {
+      "x": 3099,
+      "y": 1222,
+      "rot": 0,
+      "why": "SELV - tụ decoupling 100nF sát chân VCC U9 CH340C"
+    },
+    "Q9": {
+      "x": 2654,
+      "y": 1044,
+      "rot": 270,
+      "why": "SELV - transistor auto-reset RTS kéo chân ESP_EN"
+    },
+    "Q10": {
+      "x": 3351,
+      "y": 1676,
+      "rot": 180,
+      "why": "SELV - transistor auto-reset DTR kéo chân IO0"
+    },
+    "R12": {
+      "x": 2882,
+      "y": 594,
+      "rot": 90,
+      "why": "SELV - trở 10k nối DTR# vào cực B Q9 auto-reset"
+    },
+    "R13": {
+      "x": 3145,
+      "y": 703,
+      "rot": 0,
+      "why": "SELV - trở 10k nối RTS# vào cực B Q10 auto-reset"
+    },
+    "U1": {
+      "x": 4050,
+      "y": 1500,
+      "rot": 270,
+      "why": "SELV - MCU ESP32-S3, mép phải, đầu anten hướng ra ngoài"
+    },
+    "C11": {
+      "x": 4350,
+      "y": 1980,
+      "rot": 0,
+      "why": "SELV - tụ 10uF bypass sát chân 3V3 của U1 (<=150 mil)"
+    },
+    "C12": {
+      "x": 4200,
+      "y": 1980,
+      "rot": 0,
+      "why": "SELV - tụ 100nF bypass cao tần sát chân 3V3 của U1"
+    },
+    "C10": {
+      "x": 4050,
+      "y": 1980,
+      "rot": 0,
+      "why": "SELV - tụ 100nF lọc nhiễu chân reset ESP_EN gần U1"
+    },
+    "R7": {
+      "x": 3900,
+      "y": 1980,
+      "rot": 0,
+      "why": "SELV - trở pull-up 10k chân ESP_EN lên +3V3 gần U1"
+    },
+    "SW1": {
+      "x": 3900,
+      "y": 250,
+      "rot": 0,
+      "why": "SELV - nút nhấn BOOT (IO0) ở mép trên dễ thao tác"
+    },
+    "R14": {
+      "x": 3339,
+      "y": 1832,
+      "rot": 180,
+      "why": "SELV - trở pull-up 10k cho chân IO0 gần nút BOOT"
+    },
+    "J9": {
+      "x": 3560,
+      "y": 3130,
+      "rot": 180,
+      "why": "SELV - header nạp/debug UART0 mép dưới, mở ra ngoài"
+    }
+  },
+  "notes": [
+    "SLOT_U2_PC817: Slot cutout cách ly quang dưới opto U2 (PC817 SOP-4), layer MULTI=12: Tọa độ x in [2350, 2630], y in [470, 570] (width = 280 mil ~ 7.1 mm, height = 100 mil ~ 2.5 mm, tâm tại x=2490, y=520). Cắt đứt vật lý giữa phần SELV (chân 1-2 AN/CAT) và driver relay (chân 3-4 EM/COL).",
+    "SLOT_K1_RELAY: Slot cutout cách ly điện dưới Relay K1 (Omron G5LE-1A4), layer MULTI=12: Tọa độ x in [1600, 1680], y in [200, 600] (width = 80 mil ~ 2.0 mm, height = 400 mil ~ 10.0 mm). Đặt tại ranh giới giữa chân AC_L (pin 1 của K1 tại x=1512.5) và vùng mạch SELV/cuộn dây phía Đông. Tùy chọn slot phụ x in [1100, 1180], y in [250, 650] (width = 80 mil, height = 400 mil) giữa tiếp điểm thường mở L_OUT (pin 3) và chân AC_L/cuộn coil.",
+    "KEEPOUT_ANTENNA_U1: Vùng keepout anten PCB của ESP32-S3-WROOM-1 (U1 đặt tại x=4050, y=1500, rot=270): Tọa độ x in [4350, 4739], y in [1140, 1860] (width = 389 mil ~ 9.9 mm, height = 720 mil ~ 18.3 mm, kéo dài đến mép phải board). Ràng buộc: KHÔNG phủ đồng ở tất cả các lớp, KHÔNG đổ pour GND, KHÔNG đi dây trace/via, KHÔNG đặt bất kỳ linh kiện nào.",
+    "CREEPAGE_MARGIN: Khoảng cách cách ly đồng mains <-> SELV thực tế đạt 535.1 mil (13.59 mm), vượt xa tiêu chuẩn IEC 60664-1 (yêu cầu >= 236 mil / 6.0 mm cho 250 VAC, degree 2), biên độ an toàn đạt > 120%.",
+    "DECOUPLING_PROXIMITY: Tụ C11 (10uF) đặt sát chân 3V3 của U1 ở khoảng cách 135.5 mil (<= 150 mil theo yêu cầu P2). C12 (100nF) đặt cạnh C11. C10 (100nF) và R7 (10k) đặt ngay sát chân ESP_EN (pin 3 của U1). C9 (100nF) đặt sát chân VCC của U9 CH340C ở khoảng cách 195.4 mil.",
+    "MECHANICAL_CONNECTORS: Tất cả 5 connector (J1, J2, CN1A, CN1B, J9) và cổng TC1 đều được bố trí ở mép board và xoay hướng mở ra ngoài thuận tiện cắm nối; cổng TC1 có hành lang trống > 250 mil phía trước phục vụ cắm cáp USB-C."
+  ]
+}

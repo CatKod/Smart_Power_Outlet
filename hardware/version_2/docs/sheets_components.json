@@ -1,0 +1,642 @@
+{
+  "POWER_SUPPLY": [
+    {
+      "designator": "J1",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "3e27246b7a59b89a",
+      "x": 140,
+      "y": 560,
+      "rotation": 0
+    },
+    {
+      "designator": "F1",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "9c8952fb9e1dca86",
+      "x": 270,
+      "y": 590,
+      "rotation": 0
+    },
+    {
+      "designator": "RV1",
+      "name": "={Value}",
+      "primitiveId": "7349cdbd717c8acf",
+      "x": 370,
+      "y": 540,
+      "rotation": 90
+    },
+    {
+      "designator": "PS1",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "2dd0e890b90dd5da",
+      "x": 500,
+      "y": 560,
+      "rotation": 0
+    },
+    {
+      "designator": "D9",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "1811be68eaeee58b",
+      "x": 500,
+      "y": 380,
+      "rotation": 0
+    },
+    {
+      "designator": "C1",
+      "name": "={Value}",
+      "primitiveId": "5efcd825ec58912f",
+      "x": 640,
+      "y": 520,
+      "rotation": 90
+    },
+    {
+      "designator": "C2",
+      "name": "={Value}",
+      "primitiveId": "1ad816b6caa20d39",
+      "x": 690,
+      "y": 520,
+      "rotation": 90
+    },
+    {
+      "designator": "U3",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "4f3cc59f1245b6c1",
+      "x": 810,
+      "y": 560,
+      "rotation": 0
+    },
+    {
+      "designator": "C3",
+      "name": "={Value}",
+      "primitiveId": "be3e044d69ec1ad1",
+      "x": 930,
+      "y": 520,
+      "rotation": 90
+    },
+    {
+      "designator": "C4",
+      "name": "={Value}",
+      "primitiveId": "08b437fb9a25c3f7",
+      "x": 980,
+      "y": 520,
+      "rotation": 90
+    },
+    {
+      "designator": "R_PWR",
+      "name": "={Value}",
+      "primitiveId": "5e4a64981128c7e2",
+      "x": 1050,
+      "y": 560,
+      "rotation": 90
+    },
+    {
+      "designator": "LED_PWR",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "f2fcd3a6e0f21dfb",
+      "x": 1050,
+      "y": 480,
+      "rotation": 90
+    },
+    {
+      "designator": "Q2",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "14f5cda4f5cbccb7",
+      "x": 530,
+      "y": 450,
+      "rotation": 0
+    }
+  ],
+  "COMM_AND_I2C": [
+    {
+      "designator": "TC1",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "ffbb7a9dd3cf951b",
+      "x": 160,
+      "y": 620,
+      "rotation": 0
+    },
+    {
+      "designator": "D_ESD",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "1febeea45fa1fdf3",
+      "x": 320,
+      "y": 620,
+      "rotation": 0
+    },
+    {
+      "designator": "R9",
+      "name": "={Value}",
+      "primitiveId": "8601ab55c0da63c5",
+      "x": 240,
+      "y": 520,
+      "rotation": 90
+    },
+    {
+      "designator": "R10",
+      "name": "={Value}",
+      "primitiveId": "618bd02f84bc1313",
+      "x": 285,
+      "y": 520,
+      "rotation": 90
+    },
+    {
+      "designator": "R8",
+      "name": "={Value}",
+      "primitiveId": "09069098b95c890e",
+      "x": 420,
+      "y": 635,
+      "rotation": 0
+    },
+    {
+      "designator": "R11",
+      "name": "={Value}",
+      "primitiveId": "82ff1c84a3942618",
+      "x": 420,
+      "y": 600,
+      "rotation": 0
+    },
+    {
+      "designator": "C8",
+      "name": "={Value}",
+      "primitiveId": "14688dc2cd75f4f5",
+      "x": 240,
+      "y": 695,
+      "rotation": 90
+    },
+    {
+      "designator": "U9",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "f0eeaec747e9fa9f",
+      "x": 580,
+      "y": 610,
+      "rotation": 0
+    },
+    {
+      "designator": "C9",
+      "name": "={Value}",
+      "primitiveId": "af86afa226868bd5",
+      "x": 580,
+      "y": 710,
+      "rotation": 90
+    },
+    {
+      "designator": "C10",
+      "name": "={Value}",
+      "primitiveId": "75bf84989a7af162",
+      "x": 640,
+      "y": 710,
+      "rotation": 90
+    },
+    {
+      "designator": "Q9",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "008a3dd248abbd91",
+      "x": 760,
+      "y": 640,
+      "rotation": 0
+    },
+    {
+      "designator": "Q10",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "87de2c4bc34c59ac",
+      "x": 760,
+      "y": 550,
+      "rotation": 0
+    },
+    {
+      "designator": "R12",
+      "name": "={Value}",
+      "primitiveId": "b427228a3f3f8103",
+      "x": 700,
+      "y": 640,
+      "rotation": 0
+    },
+    {
+      "designator": "R13",
+      "name": "={Value}",
+      "primitiveId": "67269b09e50df6d5",
+      "x": 700,
+      "y": 550,
+      "rotation": 0
+    },
+    {
+      "designator": "J9",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "1bfa20a453e8e37b",
+      "x": 960,
+      "y": 610,
+      "rotation": 0
+    },
+    {
+      "designator": "CN1B",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "e8f13493ca980c0c",
+      "x": 160,
+      "y": 350,
+      "rotation": 0
+    },
+    {
+      "designator": "Q_LV1",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "5a3eafe3c0a0c524",
+      "x": 360,
+      "y": 390,
+      "rotation": 0
+    },
+    {
+      "designator": "Q_LV2",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "5e5fcc9bdcb9bd33",
+      "x": 360,
+      "y": 300,
+      "rotation": 0
+    },
+    {
+      "designator": "R3",
+      "name": "={Value}",
+      "primitiveId": "cb97fb774d6ead5a",
+      "x": 310,
+      "y": 420,
+      "rotation": 90
+    },
+    {
+      "designator": "R4",
+      "name": "={Value}",
+      "primitiveId": "c183e676bcdee97d",
+      "x": 415,
+      "y": 420,
+      "rotation": 90
+    },
+    {
+      "designator": "R5",
+      "name": "={Value}",
+      "primitiveId": "707f391968448751",
+      "x": 310,
+      "y": 330,
+      "rotation": 90
+    },
+    {
+      "designator": "R6",
+      "name": "={Value}",
+      "primitiveId": "a9180b72356386d2",
+      "x": 415,
+      "y": 330,
+      "rotation": 90
+    },
+    {
+      "designator": "J_I2C",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "6d95a62a1f54067b",
+      "x": 960,
+      "y": 350,
+      "rotation": 0
+    },
+    {
+      "designator": "R_SDA",
+      "name": "={Value}",
+      "primitiveId": "9499f059f025873b",
+      "x": 860,
+      "y": 375,
+      "rotation": 90
+    },
+    {
+      "designator": "R_SCL",
+      "name": "={Value}",
+      "primitiveId": "2f8e63661020a15c",
+      "x": 900,
+      "y": 375,
+      "rotation": 90
+    }
+  ],
+  "RELAY_3CH": [
+    {
+      "designator": "R_OP1",
+      "name": "={Value}",
+      "primitiveId": "166222e38472e14b",
+      "x": 140,
+      "y": 640,
+      "rotation": 0
+    },
+    {
+      "designator": "U2",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "a7c01343a6608ee6",
+      "x": 270,
+      "y": 640,
+      "rotation": 0
+    },
+    {
+      "designator": "R_B1",
+      "name": "={Value}",
+      "primitiveId": "8d1867215d59aaa2",
+      "x": 410,
+      "y": 640,
+      "rotation": 0
+    },
+    {
+      "designator": "R_PD1",
+      "name": "={Value}",
+      "primitiveId": "07409ff9e85ad0af",
+      "x": 470,
+      "y": 585,
+      "rotation": 90
+    },
+    {
+      "designator": "Q1",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "bab9ad543763139f",
+      "x": 530,
+      "y": 630,
+      "rotation": 0
+    },
+    {
+      "designator": "R_LD1",
+      "name": "={Value}",
+      "primitiveId": "1fc6326f59f2a995",
+      "x": 630,
+      "y": 680,
+      "rotation": 0
+    },
+    {
+      "designator": "LED_R1",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "3bfa2807be575d7d",
+      "x": 700,
+      "y": 680,
+      "rotation": 0
+    },
+    {
+      "designator": "D1",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "2dcdbd3aa045f873",
+      "x": 660,
+      "y": 605,
+      "rotation": 90
+    },
+    {
+      "designator": "K1",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "1722a64527b39d72",
+      "x": 810,
+      "y": 640,
+      "rotation": 0
+    },
+    {
+      "designator": "J2",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "79e0839b2062d200",
+      "x": 1020,
+      "y": 640,
+      "rotation": 0
+    },
+    {
+      "designator": "R_OP2",
+      "name": "={Value}",
+      "primitiveId": "74b226da2dbe8231",
+      "x": 140,
+      "y": 460,
+      "rotation": 0
+    },
+    {
+      "designator": "U4",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "53e9a1d68426c267",
+      "x": 270,
+      "y": 460,
+      "rotation": 0
+    },
+    {
+      "designator": "R_B2",
+      "name": "={Value}",
+      "primitiveId": "c6a9a0860a54dfd2",
+      "x": 410,
+      "y": 460,
+      "rotation": 0
+    },
+    {
+      "designator": "R_PD2",
+      "name": "={Value}",
+      "primitiveId": "30820bd8710a8749",
+      "x": 470,
+      "y": 405,
+      "rotation": 90
+    },
+    {
+      "designator": "R_LD2",
+      "name": "={Value}",
+      "primitiveId": "5c3f6f5d3a820b2f",
+      "x": 630,
+      "y": 500,
+      "rotation": 0
+    },
+    {
+      "designator": "LED_R2",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "845a087c4865b6a6",
+      "x": 700,
+      "y": 500,
+      "rotation": 0
+    },
+    {
+      "designator": "D2",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "3726be8f6a0060d5",
+      "x": 660,
+      "y": 425,
+      "rotation": 90
+    },
+    {
+      "designator": "K2",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "16ee875f61606d36",
+      "x": 810,
+      "y": 460,
+      "rotation": 0
+    },
+    {
+      "designator": "J3",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "26a6f558c6eed660",
+      "x": 1020,
+      "y": 460,
+      "rotation": 0
+    },
+    {
+      "designator": "R_OP3",
+      "name": "={Value}",
+      "primitiveId": "1b618d85d0301dd0",
+      "x": 140,
+      "y": 280,
+      "rotation": 0
+    },
+    {
+      "designator": "U5",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "90dacb773fd27eb4",
+      "x": 270,
+      "y": 280,
+      "rotation": 0
+    },
+    {
+      "designator": "R_B3",
+      "name": "={Value}",
+      "primitiveId": "2286e6370f835836",
+      "x": 410,
+      "y": 280,
+      "rotation": 0
+    },
+    {
+      "designator": "R_PD3",
+      "name": "={Value}",
+      "primitiveId": "8c253e2847d89366",
+      "x": 470,
+      "y": 225,
+      "rotation": 90
+    },
+    {
+      "designator": "Q3",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "f6878df5e0515ea0",
+      "x": 530,
+      "y": 270,
+      "rotation": 0
+    },
+    {
+      "designator": "R_LD3",
+      "name": "={Value}",
+      "primitiveId": "7c2329f345d02c0b",
+      "x": 630,
+      "y": 320,
+      "rotation": 0
+    },
+    {
+      "designator": "LED_R3",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "ed133977df31ed9f",
+      "x": 700,
+      "y": 320,
+      "rotation": 0
+    },
+    {
+      "designator": "D3",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "d8d5de153f28574d",
+      "x": 660,
+      "y": 245,
+      "rotation": 90
+    },
+    {
+      "designator": "K3",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "0e4394f92204ddd2",
+      "x": 810,
+      "y": 280,
+      "rotation": 0
+    },
+    {
+      "designator": "J4",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "2ab779bb3f7c38df",
+      "x": 1020,
+      "y": 280,
+      "rotation": 0
+    },
+    {
+      "designator": "Q2",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "70451f1f11417c31",
+      "x": 530,
+      "y": 450,
+      "rotation": 0
+    }
+  ],
+  "MCU_ESP32S3": [
+    {
+      "designator": "U1",
+      "name": "={Value}",
+      "primitiveId": "82efb00d3b8a8a68",
+      "x": 460,
+      "y": 500,
+      "rotation": 0
+    },
+    {
+      "designator": "C11",
+      "name": "={Value}",
+      "primitiveId": "8e3bf47cc8554f59",
+      "x": 140,
+      "y": 620,
+      "rotation": 90
+    },
+    {
+      "designator": "C12",
+      "name": "={Value}",
+      "primitiveId": "6b01b7d21febccc8",
+      "x": 190,
+      "y": 620,
+      "rotation": 90
+    },
+    {
+      "designator": "R7",
+      "name": "={Value}",
+      "primitiveId": "21ba9d4b69be4129",
+      "x": 140,
+      "y": 500,
+      "rotation": 90
+    },
+    {
+      "designator": "C13",
+      "name": "={Value}",
+      "primitiveId": "53877717cbc36486",
+      "x": 195,
+      "y": 480,
+      "rotation": 90
+    },
+    {
+      "designator": "SW2",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "f7adc37618041dc9",
+      "x": 140,
+      "y": 400,
+      "rotation": 0
+    },
+    {
+      "designator": "R14",
+      "name": "={Value}",
+      "primitiveId": "a1f92157d53f935c",
+      "x": 140,
+      "y": 310,
+      "rotation": 90
+    },
+    {
+      "designator": "SW1",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "60556754afbff07a",
+      "x": 140,
+      "y": 240,
+      "rotation": 0
+    },
+    {
+      "designator": "J_EXP_SIG",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "59e4103d3aa9bdcc",
+      "x": 820,
+      "y": 500,
+      "rotation": 0
+    },
+    {
+      "designator": "J_EXP_GND",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "66bbda1cd54a97eb",
+      "x": 940,
+      "y": 500,
+      "rotation": 0
+    },
+    {
+      "designator": "J_EXP_3V3",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "04ce679c097fe408",
+      "x": 1060,
+      "y": 500,
+      "rotation": 0
+    }
+  ]
+}

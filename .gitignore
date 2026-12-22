@@ -1,1 +1,293 @@
+# ============================================================================
+#  Smart Power Outlet — root .gitignore
+#  Chỉ bỏ qua artifact sinh ra khi build/run; source, tài liệu, cấu hình vẫn được track.
+# ============================================================================
+
+# --- Bí mật / thông tin cá nhân ------------------------------------------------
+# File `secrets.h` gốc đã từng được commit và push lên repo PUBLIC
+# (`github.com/CatKod/Smart_Power_Outlet`) → credential MQTT bị lộ.
+# Lịch sử git đã được scrub bằng `git filter-repo`. Các rule dưới đây giữ cho
+# lần sau không ai vô tình commit lại. Mẫu thay thế nằm ở `*.h.example`.
 Smart_Power_Outlet_ESP/main/secrets.h
+**/secrets.h
+**/credentials.json
+**/.env
+**/.env.*
+!.env.example
+# Mẫu (.example) PHẢI được track — chỉ file thật mới bị ignore.
+!**/secrets.h.example
+
+# --- Artifact build của ESP-IDF ------------------------------------------------
+# build/ chính + các thư mục build tạm dùng để verify (build_verify55, build_verify60...)
+build/
+build_*/
+**/build/
+*.bin
+*.elf
+*.map
+*.o
+*.a
+*.out
+*.obj
+*.lib
+sdkconfig
+sdkconfig.old
+dependencies.lock.bak
+flasher_args.json
+managed_components/
+.espressif/
+components/.idf/
+**/components/.idf/
+compile_commands.json
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+install_manifest.txt
+CTestTestfile.cmake
+*.kicad_prl
+
+# --- PlatformIO ----------------------------------------------------------------
+.pio/
+.pioenvs/
+.piolibdeps/
+.piobuild/
+
+# --- Flutter / Dart ------------------------------------------------------------
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+**/build/
+*.iml
+
+# --- Java / Android ------------------------------------------------------------
+**/gradle/wrapper/gradle-wrapper.jar
+**/local.properties
+*.hprof
+captures/
+.externalNativeBuild/
+.cxx/
+
+# --- Python --------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Node ----------------------------------------------------------------------
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.pnpm-store/
+
+# --- IDE / Editor --------------------------------------------------------------
+.idea/
+.vscode/*
+!.vscode/c_cpp_properties.json
+!.vscode/launch.json
+!.vscode/settings.json
+*.code-workspace
+.clangd/
+.ccls-cache/
+
+# --- Logs, cache, tạm ----------------------------------------------------------
+*.log
+logs/
+log/
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+.cache/
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# --- JVM crash log (Flutter Android) ------------------------------------------
+hs_err_pid*.log
+replay_pid*.log
+*.hprof
+
+# --- Flutter / Dart: build + plugin --------------------------------------------
+# (phần còn lại đã nằm trong smart_power_outlet_app/.gitignore)
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.packages
+**/.pub-cache/
+**/.pub/
+**/ephemeral/
+**/Generated.xcconfig
+**/flutter_export_environment.sh
+**/Pods/
+**/Podfile.lock
+**/.symlinks/
+
+# --- Android / Gradle -----------------------------------------------------------
+**/android/.gradle/
+**/android/local.properties
+**/android/key.properties
+**/android/app/debug/
+**/android/app/profile/
+**/android/app/release/
+**/*.jks
+**/*.keystore
+
+# --- Python: cache, test, build --------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.egg
+pip-wheel-metadata/
+
+# --- Test trình duyệt (Playwright) ------------------------------------------------
+**/playwright-report/
+**/test-results/
+**/blob-report/
+**/playwright/.cache/
+
+# --- Backup & file tạm của công cụ ------------------------------------------------
+*.orig
+*.rej
+*.patch
+*.diff
+*.tmp-*
+*.old
+*.save
+*.swp.old
+
+# --- Tool cục bộ / MCP / công cụ nội bộ ----------------------------------------
+.serial_mcp/
+.agy/
+.agentmemory/
+.cursor/
+
+# --- Working directory nghiên cứu (Gemini briefs, findings, log) -----------------
+# Brief/findings là tài liệu làm việc tạm, không track; bản tổng hợp đã vào
+# docs/architecture/ và ROADMAP.md.
+.research/
+
+# --- Working directory nội bộ (checkpoint, script probe, log test) --------------
+# Toàn bộ .work/ là tài liệu làm việc tạm: STATE.md, script probe MQTT/OAuth,
+# output test, file .txt/.json sinh ra khi chạy. KHÔNG track.
+# Lưu ý: .work/STATE.md đã từng được track — đã gỡ khỏi index bằng `git rm --cached`.
+.work/
+
+
+# --- Kết quả render tài liệu (sinh ra khi kiểm tra .docx) ----------------------
+docs/_render/
+docs/*.pdf
+docs/page-*.jpg
+docs/page-*.png
+*.pdf.tmp
+
+# --- Artifact của PC Agent (không bao giờ track) --------------------------------
+# Database telemetry + WAL/SHM
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Báo cáo soak test (A-6-6) — sinh ra khi chạy, dung lượng lớn
+soak_report.json
+soak_report.csv
+
+# Token API — sinh ra ở lần chạy đầu, TUYỆT ĐỐI không commit
+api_token.txt
+*_token.txt
+
+# Thư mục dữ liệu/log runtime của agent
+/soak_data/
+pc_agent/data/
+pc_agent/logs/
+
+# --- Kết quả test / coverage ---------------------------------------------------
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# --- File tạm của Word/Excel (~$doc.docx) --------------------------------------
+~$*
+.~lock.*
+
+# --- EasyEDA Pro & easyeda-agent artifacts / backups ---------------------------
+.easyeda/
+*.enet
+*_backup/
+SmartOutlet_v2_backup/
+*.lck
+
+# --- PCB Autorouting (FreeRouting) & intermediate DRC/probe JSON dumps ---------
+*.dsn
+*.ses
+*.rules
+hardware/**/route/drc_*.json
+hardware/**/route/pcb1_*.json
+hardware/**/route/pcb_check_*.json
+hardware/**/route/export_dsn_*.json
+hardware/**/route/snap_*.json
+hardware/**/route/plan_*.json
+hardware/**/route/plan_*.svg
+hardware/**/route/req_*.json
+hardware/**/scripts/drc_*.json
+hardware/**/scripts/sch_targets.json
+hardware/**/scripts/sch_update_result.json
+hardware/**/scripts/probe_results.json
+hardware/**/scripts/pcb_new_parts.json
+hardware/**/scripts/neighbors_hv.json
+hardware/**/scripts/last17.json
+hardware/**/scripts/tmp_q.js
+hardware/**/scripts/vn_links_resolved.json
+hardware/**/scripts/vn_prices_*.json
+hardware/**/scripts/gsheets_batch.json
+hardware/**/scripts/pcb_vn_diy_dump.json
+hardware/**/scripts/pcb_vn_diy_dump.json.capture.json
+hardware/**/scripts/all_comp_bboxes.json
+hardware/**/scripts/hv_current.json
+
+# --- KiPI FEM / Ngspice large simulation dumps & caches ------------------------
+*.npz
+*.raw
+hardware/**/kipi/*_report.html
+hardware/**/kipi/step_tmp.json
+hardware/**/kipi/pcb_full.json
+hardware/**/kipi/drc_*.json
+hardware/**/kipi/out_*.json
+hardware/**/kipi/render_*.json
+hardware/**/kipi/tmp_*.json
+
+# --- Large EasyEDA 3D PCB STEP (>20MB) & CAD build temp ------------------------
+hardware/**/fab/*_3D.step
+*.step.tmp
+*.stl.tmp
+hardware/**/enclosure/_tmp/
+

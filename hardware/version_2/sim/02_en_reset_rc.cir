@@ -1,0 +1,27 @@
+* SmartOutlet_v2 - Sim 02: ESP32-S3 EN / RESET Power-On RC Timing
+* Matches Sheet 5 (MCU_ESP32S3): R7 = 10k (1206), C13 = 100nF (1206)
+
+* +3V3 rail ramping 0 -> 3.3V over 1ms
+V3V3 vcc3 0 PWL(0 0 1m 3.3 15m 3.3)
+
+R7 vcc3 esp_en 10k
+C13 esp_en 0 100n IC=0
+
+* Compare with Espressif recommended C13 = 1uF in parallel test branch
+R7_1U vcc3 esp_en_1u 10k
+C13_1U esp_en_1u 0 1u IC=0
+
+.tran 5u 15m UIC
+
+.control
+set filetype=ascii
+run
+wrdata D:\GitHub\Smart_Power_Outlet\hardware\version_2\sim\02_en_reset.dat v(vcc3) v(esp_en) v(esp_en_1u)
+meas tran t_vcc_2v8    WHEN v(vcc3)=2.8
+meas tran t_en_100n    WHEN v(esp_en)=2.475
+meas tran t_en_1u      WHEN v(esp_en_1u)=2.475
+meas tran ven_at_vcc   FIND v(esp_en) AT=1m
+meas tran ven1u_at_vcc FIND v(esp_en_1u) AT=1m
+quit
+.endc
+.end

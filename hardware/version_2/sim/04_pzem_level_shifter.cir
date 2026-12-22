@@ -1,0 +1,39 @@
+* SmartOutlet_v2 - Sim 04: BSS138 Bidirectional Level Shifter (3.3V <-> 5V) for PZEM-004T
+* Matches Sheet 3 (COMM_AND_I2C): R3=R4=R5=R6=4.7k (1206), 9600 bps (bit = 104us)
+
+.model MBSS138 NMOS(VTO=1.3 KP=0.35 RD=1.5 RS=1.5 CBD=15p CBS=20p CGDO=5p CGSO=10p)
+
+V3V3 vcc3 0 DC 3.3
+V5V  vcc5 0 DC 5.0
+
+* --- Direction 1: MCU TX (3.3V) -> PZEM RX (5V) ---
+V_TX lv_drv 0 PULSE(3.3 0 100u 200n 200n 104u 208u)
+R_DRV1 lv_drv lv_tx 50
+R3 vcc3 lv_tx 4.7k
+R4 vcc5 hv_rx 4.7k
+M1 hv_rx vcc3 lv_tx lv_tx MBSS138
+C_CABLE1 hv_rx 0 50p
+
+* --- Direction 2: PZEM TX (5V) -> MCU RX (3.3V) ---
+V_RX hv_drv 0 PULSE(5.0 0 100u 200n 200n 104u 208u)
+R_DRV2 hv_drv hv_tx 50
+R5 vcc3 lv_rx 4.7k
+R6 vcc5 hv_tx 4.7k
+M2 hv_tx vcc3 lv_rx lv_rx MBSS138
+C_CABLE2 lv_rx 0 30p
+
+.tran 200n 600u UIC
+
+.control
+set filetype=ascii
+run
+wrdata D:\GitHub\Smart_Power_Outlet\hardware\version_2\sim\04_pzem_shifter.dat v(lv_tx) v(hv_rx) v(hv_tx) v(lv_rx)
+meas tran hv_rx_low   MIN v(hv_rx) FROM=120u TO=190u
+meas tran hv_rx_high  MAX v(hv_rx) FROM=220u TO=300u
+meas tran lv_rx_low   MIN v(lv_rx) FROM=120u TO=190u
+meas tran lv_rx_high  MAX v(lv_rx) FROM=220u TO=300u
+meas tran tr_hv_rx    TRIG v(hv_rx) VAL=0.5 RISE=2 TARG v(hv_rx) VAL=4.5 RISE=2
+meas tran tr_lv_rx    TRIG v(lv_rx) VAL=0.33 RISE=2 TARG v(lv_rx) VAL=2.97 RISE=2
+quit
+.endc
+.end

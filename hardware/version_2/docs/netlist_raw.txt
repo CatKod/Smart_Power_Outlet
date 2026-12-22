@@ -1,0 +1,51 @@
+﻿{
+  "id": "req_2755",
+  "type": "response",
+  "version": "v1",
+  "windowId": "f86f206b-ffbe-443f-9cea-4c11dbf73e7f",
+  "createdAt": "2026-12-20T17:28:46.8141822Z",
+  "ok": true,
+  "result": {
+    "artifactId": "art_7c5eb4c6-49f1-41bb-ae07-e3b26171f7f7",
+    "artifactPath": "D:\\GitHub\\Smart_Power_Outlet\\.easyeda\\artifacts\\20261221-002846-schematic_netlist-7c5eb4c6.enet",
+    "netlistType": null
+  },
+  "context": {
+    "projectUuid": "88582d3f2b59e0a5d735f85a4be1388ff267a195847b254af5676983f72d16f0",
+    "projectName": "SmartOutlet_v2",
+    "documentUuid": "d57a17365c4242e4",
+    "documentType": "schematic",
+    "tabId": "d57a17365c4242e4@88582d3f2b59e0a5d735f85a4be1388ff267a195847b254af5676983f72d16f0",
+    "pageVisibility": "visible"
+  },
+  "mutationContext": {
+    "projectUuid": "88582d3f2b59e0a5d735f85a4be1388ff267a195847b254af5676983f72d16f0",
+    "projectName": "SmartOutlet_v2",
+    "documentUuid": "d57a17365c4242e4",
+    "documentType": "schematic",
+    "tabId": "d57a17365c4242e4@88582d3f2b59e0a5d735f85a4be1388ff267a195847b254af5676983f72d16f0",
+    "pageVisibility": "visible"
+  },
+  "mutationContextAvailable": true,
+  "artifacts": [
+    {
+      "id": "art_7c5eb4c6-49f1-41bb-ae07-e3b26171f7f7",
+      "kind": "schematic_netlist",
+      "path": "D:\\GitHub\\Smart_Power_Outlet\\.easyeda\\artifacts\\20261221-002846-schematic_netlist-7c5eb4c6.enet",
+      "fileName": "Netlist_Schematic1_2026-12-21.enet",
+      "mimeType": "text/plain",
+      "size": 284513,
+      "sha256": "a16159306e8a16f405b1b35d393c8c2a6ef1eda6a643a157b3c36638eb986e48"
+    }
+  ],
+  "seq": 2350,
+  "seqAbandoned": 0
+}
+easyeda.exe : 📎 artifact saved: 
+D:\GitHub\Smart_Power_Outlet\.easyeda\artifacts\20261221-002846-schematic_netlist-7c5eb4c6.enet
+At line:1 char:122
++ ... } catch {}; & 'C:\Users\kimvi\.local\bin\easyeda.exe' sch netlist 2>& ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (📎 artifact sav...t-7c5eb4c6.enet:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
