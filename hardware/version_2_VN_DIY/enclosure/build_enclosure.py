@@ -93,9 +93,9 @@ RIB_T = 2.0
 RIB_Y0 = IN_Y0
 RIB_Y1 = 75.5
 
-# Edge Connector Cutouts (exact PCB coordinates)
-AC_TERMINALS_Y = [86.0, 64.0, 42.0, 20.0]  # J1, J2, J3, J4 centers
-AC_SLOT_W = 16.4        # Fits KF301-3P 5.08mm (15.4mm body + 1.0mm clearance)
+# Edge Connector Cutouts (exact PCB coordinates synced with mechanical/pcb_mechanical_coords.json)
+AC_TERMINALS_Y = [86.0, 64.0, 42.0, 20.0]  # J1, J2, J3, J4 centers (rot=270, wire entry facing -X)
+AC_SLOT_W = 17.2        # Fits KF301-3P (15.4mm) AND DB128H-5.08-3P (16.44mm) + clearance
 AC_SLOT_Z0 = PCB_Z1 + 0.3            # 10.5 mm
 AC_SLOT_Z1 = 23.6                    # Leaves 2.4mm solid bridge below Z_SPLIT=26.0
 
@@ -299,11 +299,11 @@ with BuildPart() as lid_bp:
     extrude(amount=LID_T + 1.5, mode=Mode.SUBTRACT)
 
     # IP2X Ventilation Slots on Lid Roof:
-    # Zone A: above J1-F1 AC 10A hotspot (X=12..30, Y=70..94)
+    # Zone A: directly above F1 (24.0, 88.5) & J1.1->F1.1 10A trace (X=14..34, Y=77.5..99.5)
     with BuildSketch(Plane.XY.offset(CAVITY_Z_TOP - 0.5)) as sk_vent_a:
         for i in range(5):
-            vx = 12.0 + i * VENT_PITCH
-            with Locations((vx, 82.0)):
+            vx = 14.0 + i * VENT_PITCH
+            with Locations((vx, 88.5)):
                 SlotOverall(22.0, VENT_W, rotation=90)
     extrude(amount=LID_T + 1.5, mode=Mode.SUBTRACT)
 
@@ -343,13 +343,16 @@ with BuildPart() as pcb_bp:
     for ky in [64.02, 42.02, 20.02]:
         with Locations((39.85, ky, PCB_Z1 + 19.0 / 2.0)):
             Box(22.9, 16.8, 19.0)
-    # F1 BLX-A 5x20mm fuse holder (10.0 x 26.0 x 16.0mm)
-    with Locations((21.0, 82.0, PCB_Z1 + 16.0 / 2.0)):
-        Box(10.0, 26.0, 16.0)
-    # J1-J4 KF301-3P 5.08mm (7.6 x 15.4 x 12.6mm)
+    # F1 BLX-A 5x20mm fuse holder at (24.0, 88.5) rot=270 (11.05 x 26.16 x 14.0mm)
+    with Locations((24.0, 88.5, PCB_Z1 + 14.0 / 2.0)):
+        Box(11.05, 26.16, 14.0)
+    # RV1 MOV 14D471K at (24.5, 5.5) rot=0 (17.9 x 7.0 x 21.0mm seated height)
+    with Locations((24.5, 5.5, PCB_Z1 + 21.0 / 2.0)):
+        Box(17.9, 7.0, 21.0)
+    # J1-J4 5.08mm 3P terminal blocks at X_body=[1.2..13.8] rot=270 (12.6 x 16.44 x 25.2mm max DB128H / 10mm KF301)
     for jy in AC_TERMINALS_Y:
-        with Locations((9.0, jy, PCB_Z1 + 12.6 / 2.0)):
-            Box(7.6, 15.4, 12.6)
+        with Locations((7.5, jy, PCB_Z1 + 25.2 / 2.0)):
+            Box(12.6, 16.44, 25.2)
     # CN1B DB2EV 4P (20.6 x 9.0 x 14.0mm)
     with Locations((112.0, 6.54, PCB_Z1 + 14.0 / 2.0)):
         Box(20.6, 9.0, 14.0)

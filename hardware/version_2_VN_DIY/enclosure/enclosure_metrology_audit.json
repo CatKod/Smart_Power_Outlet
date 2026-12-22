@@ -20,8 +20,8 @@
         28.4
       ]
     },
-    "volume_cm3": 97.42,
-    "est_petg_mass_g": 123.7
+    "volume_cm3": 97.3,
+    "est_petg_mass_g": 123.6
   },
   "lid": {
     "brep_valid": true,
@@ -60,16 +60,16 @@
       ],
       "z": [
         8.6,
-        33.2
+        35.4
       ],
       "size": [
         170.0,
         105.0,
-        24.6
+        26.8
       ]
     },
-    "volume_cm3": 85.52,
-    "est_petg_mass_g": 108.6
+    "volume_cm3": 103.02,
+    "est_petg_mass_g": 130.8
   },
   "interferences_mm3": {
     "base_vs_lid": 0.0,
