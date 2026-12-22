@@ -269,6 +269,10 @@ hardware/**/scripts/tmp_q.js
 hardware/**/scripts/vn_links_resolved.json
 hardware/**/scripts/vn_prices_*.json
 hardware/**/scripts/gsheets_batch.json
+hardware/**/scripts/pcb_vn_diy_dump.json
+hardware/**/scripts/pcb_vn_diy_dump.json.capture.json
+hardware/**/scripts/all_comp_bboxes.json
+hardware/**/scripts/hv_current.json
 
 # --- KiPI FEM / Ngspice large simulation dumps & caches ------------------------
 *.npz

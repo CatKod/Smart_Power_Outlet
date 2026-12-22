@@ -21,7 +21,7 @@
   ],
   "selv_2oz_25c": {
     "label": "SELV_VN_DIY_2oz_25C",
-    "solve_s": 7.2,
+    "solve_s": 8.17,
     "warnings": [],
     "loads": [
       {
@@ -44,7 +44,7 @@
         "name": "K3_Coil",
         "current_a": 0.076,
         "v_effective": 4.98753,
-        "drop_mv": 12.471,
+        "drop_mv": 12.47,
         "drop_pct": 0.249,
         "verdict": "PASS"
       },
@@ -91,8 +91,8 @@
     ],
     "thermal": {
       "ambient_c": 25.0,
-      "t_max_c": 83.24,
-      "dt_rise_c": 58.24,
+      "t_max_c": 83.19,
+      "dt_rise_c": 58.19,
       "hottest_xy_mm": [
         46.2,
         -36.0
@@ -102,27 +102,29 @@
   },
   "hv_10a_k3_2oz": {
     "label": "HV_VN_DIY_10A_K3_2oz",
-    "solve_s": 1.41,
-    "warnings": [],
+    "solve_s": 1.68,
+    "warnings": [
+      "HV_L_FUSED (+4 nets): 2 copper island(s) (44 mesh nodes) are not connected to a source and were left out"
+    ],
     "loads": [
       {
         "name": "J4_CH3_Load",
         "current_a": 10.0,
-        "v_effective": 219.3697,
-        "drop_mv": 630.299,
-        "drop_pct": 0.286,
+        "v_effective": 219.42308,
+        "drop_mv": 576.924,
+        "drop_pct": 0.262,
         "verdict": ""
       }
     ],
     "thermal": {
       "ambient_c": 25.0,
-      "t_max_c": 65.21,
-      "dt_rise_c": 40.21,
+      "t_max_c": 60.69,
+      "dt_rise_c": 35.69,
       "hottest_xy_mm": [
-        15.0,
-        -80.4
+        22.2,
+        -26.4
       ],
-      "heat_total_w": 2.303
+      "heat_total_w": 1.7692
     }
   }
 }
